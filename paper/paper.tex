@@ -1,21 +1,21 @@
-% The paper. Read README.md in this folder first. Each comment says what goes in that place;
-% the placeholder text shows the style on the smallest possible result, 1 + 1 = 2.
+% The paper. Read README.md in this folder first.
 \documentclass[11pt]{amsart}
 \usepackage{style}
 
-\title{One plus one is two}
+\title{The half-gap theorem for spectral subspaces}
 \author{Author Name}
 \address{Placeholder address}
 \email{name@example.com}
-\subjclass[2020]{00A05}
-\keywords{placeholder}
+\subjclass[2020]{47A55, 15A42}
+\keywords{spectral subspace, perturbation, subspace rotation, Davis--Kahan}
 
 \begin{document}
 
 \begin{abstract}
-% Two or three sentences: the result, what was known before, the idea of the proof.
-We prove that $1+1=2$ in the real numbers. The proof is one line of arithmetic, checked by Lean.
-This placeholder shows the shape every paper made from this template follows.
+Suppose the spectrum of a self-adjoint operator splits into two closed pieces at distance $d$.
+We show that a self-adjoint perturbation of norm less than $d/2$ cannot turn the spectral
+subspace of either piece by a right angle. The constant $1/2$ is optimal; the best constant
+previously known was $0.4548$. The proof computes one integral in two ways.
 \end{abstract}
 
 \maketitle
@@ -24,67 +24,304 @@ This placeholder shows the shape every paper made from this template follows.
 % worked by hand.
 \section{The question}
 
-% The problem as a numbered Question, with who posed it and the best result before ours.
-\begin{question}\label{q:main}
-Does $1+1=2$ hold in $\R$?
+Let $A$ be a self-adjoint operator on a complex Hilbert space, possibly unbounded, whose spectrum
+is the union of two nonempty closed sets $\sigma$ and $\Sigma$ at distance $d>0$. Add a bounded
+self-adjoint operator $V$ with $v=\|V\|$, set $B=A+V$, and let
+\[
+P=E_A(\sigma),\qquad Q=E_B\bigl(O_{d/2}(\sigma)\bigr),\qquad
+O_r(S)=\{x\in\R:\operatorname{dist}(x,S)<r\},
+\]
+with $E_T$ the spectral measure of $T$. Then $\|P-Q\|<1$ says that the two ranges stay uniformly
+less than a right angle apart.
+
+\begin{question}[\cite{kmm-2003}]\label{q:main}
+Does $\|V\|<d/2$ always imply $\|P-Q\|<1$?
 \end{question}
 
-\subsection*{Context}
-% Who posed the question, what was known, and the best result before ours; a picture if the setting is
-% unfamiliar.
-Whitehead and Russell prepared the ground for it in Proposition~$\ast$54.43 of
-\emph{Principia Mathematica}~\cite{whitehead-russell-1910}.
-
-% Name the reader, and what they need.
-This note is for anyone who can add. No knowledge of Lean is needed.
-
 \begin{theorem}\label{thm:main}
-$1+1=2$ in $\R$. \lean{Solution.lean}
+Yes: if $\|V\|<d/2$, then $\|P-Q\|<1$. The constant $1/2$ cannot be improved.
+\lean{Solution.lean}
 \end{theorem}
 
 \subsection*{The idea}
 % One paragraph and one picture, before any machinery.
-Start at $0$ and take two steps of length one: you land on $2$.
-
-\begin{figure}[h]
-\input{figures/number-line.tex}
-\caption{Two unit steps from $0$ land on $2$.}
-\end{figure}
+We compute one number, a \emph{score}, in two ways. Take a unit vector $x$ in the range of $P$,
+let $a=d-v$, and let $U(t)=e^{-itA/a}e^{itB/a}$: it runs $B$ forward and $A$ backward, leaving
+only the drift caused by $V$. With the kernel $K(t)=2(\sin t-t\cos t)/t^3$, the score is
+$R=\int K(t)\,\Re\langle x,U(t)x\rangle\,dt$. \emph{Slow motion} bounds it from below: $U(t)x$
+turns away from $x$ at angular speed at most $c=v/a$, which forces $R\ge\frac{\pi}{2}(1-c^2)$.
+\emph{Separation} bounds it from above: the part of $x$ outside the range of $Q$ lives on spectrum
+of $B$ at least $a$ away from $\sigma$, which $K$ cannot detect, so $R\le\|K\|_1\|Qx\|$.
+The picture below shows the squeeze; swapping $\sigma$ and $\Sigma$ gives the rest. The
+threshold $1/2$ is exactly what keeps the lower bound positive: $c<1$ means $v<d-v$, that is,
+$v<d/2$.
 
 % An example with numbers the reader can check by hand.
-\begin{example}
-On a ruler, the mark one centimetre past the $1$\,cm mark is the $2$\,cm mark.
+\begin{example}[The boundary]\label{ex:boundary}
+Take $A=\operatorname{diag}(0,d)$, so $\sigma=\{0\}$ and $\Sigma=\{d\}$, and
+$V=\operatorname{diag}(d/2,-d/2)$; then $v=d/2$ and $B=\frac d2I$. Both eigenvalues meet at $d/2$, so every spectral projection of $B$ is
+$0$ or $I$, and $\|P-Q\|=1$ however the window is chosen. The proof fails there too:
+$c=1$, $U(t)e_1=e^{it}e_1$ turns in step with the kernel's clock, and the score
+$\int K(t)\cos t\,dt$ is $0$ by Lemma~\ref{lem:blind}.
 \end{example}
 
-\section{The proof}
+% The proof in one picture: the score is squeezed between two bounds.
+\input{figures/score.tex}
+
+\subsection*{Context}
+Kostrykin, Makarov and Motovilov posed Question~\ref{q:main}~\cite{kmm-2003}. Some threshold is needed: eigenvalues move by at most $\|V\|$, so beyond $d/2$ the two parts of
+the spectrum can collide. When $\sigma$ lies in an interval that $\Sigma$ avoids, the Davis--Kahan
+theorem~\cite{davis-kahan-1970} answers the question. But $\sigma$ and $\Sigma$ may interlace
+(Figure~\ref{fig:interlace}), and then only smaller constants were known: the best in print is
+$0.4548$~\cite{seelmann-2018}, against the conjectured $1/2$~\cite{nla-catalog}.
+
+\begin{figure}[h]
+\input{figures/interlace.tex}
+\caption{The two parts of the spectrum may interlace. After the perturbation every point moves by
+at most $v<d/2$, so the windows of radius $v$ never touch.}
+\label{fig:interlace}
+\end{figure}
+
+The Lean proof covers Hermitian matrices, the finite-dimensional setting of the question;
+Remark~\ref{rem:unbounded} explains the two steps that change for general operators.
+% Name the reader, and what they need.
+This note is for readers who know the spectral theorem and the Fourier transform; no knowledge of
+Lean is needed. Section~\ref{sec:proof} proves the theorem, one idea per lemma, and
+Section~\ref{sec:open} lists what remains open.
+
+\section{The proof}\label{sec:proof}
+
+Throughout, $v=\|V\|<d/2$, $a=d-v$ and $c=v/a$, so $0\le c<1$. For a set $S\subset\R$ write
+$S_v=\{s:\operatorname{dist}(s,S)\le v\}$. Inner products are conjugate-linear in the first argument.
 
 % One new idea per lemma, each opened by a sentence saying why it comes next.
-The theorem needs a single lemma: the arithmetic fact itself.
+The first lemma explains why $1/2$ is the natural threshold: it keeps the two parts of the
+spectrum apart.
 
-\begin{lemma}[Example lemma]\label{lem:example}
-$1+1=2$ in $\R$. \lean{Proof/ExampleLemma.lean}
+\begin{lemma}[Small moves]\label{lem:small}
+The spectrum of $B$ lies in $\sigma_v\cup\Sigma_v$. Consequently $Q=E_B(\sigma_v)$, $I-Q=E_B(\Sigma_v)$, and
+\[
+\operatorname{dist}(\sigma,\Sigma_v)\ge a,\qquad\operatorname{dist}(\Sigma,\sigma_v)\ge a.
+\]
+\lean{Proof/SmallMoves.lean}
+\end{lemma}
+
+\begin{proof}
+Let $\lambda\in\R$ with $\delta=\operatorname{dist}(\lambda,\sigma\cup\Sigma)>v$. Since $A$ is
+self-adjoint, $\|(A-\lambda)^{-1}\|=1/\delta$, so $\|(A-\lambda)^{-1}V\|\le v/\delta<1$. Then
+\[
+B-\lambda=(A-\lambda)\bigl(I+(A-\lambda)^{-1}V\bigr)
+\]
+is a product of two invertible operators, the second by the Neumann series, so $\lambda$ is not in
+the spectrum of $B$. For the consequences: $v<d/2$ gives $\sigma_v\subset O_{d/2}(\sigma)$, and a
+point within $v$ of $\Sigma$ is at distance at least $d-v>d/2$ from $\sigma$, so
+$\Sigma_v\cap O_{d/2}(\sigma)=\emptyset$. The two distance bounds follow from the triangle
+inequality.
+\end{proof}
+
+Next we watch a vector drift. Fix a unit vector $x$, let $U(t)=e^{-itA/a}e^{itB/a}$, and put
+$f(t)=\Re\langle x,U(t)x\rangle$. Then $f(0)=1$ and $|f|\le1$. The second lemma says $f$ cannot
+fall fast.
+
+\begin{lemma}[Speed limit]\label{lem:speed}
+The drift is slow: $\|U'(t)x\|\le c$. Consequently, for every real $t$,
+\[
+|f'(t)|\le c\sqrt{1-f(t)^2}\qquad\text{and}\qquad 1-f(t)\le\tfrac12c^2t^2.
+\]
+\lean{Proof/SpeedLimit.lean}
 \end{lemma}
 
 \begin{proof}
 % Show every computation: if a step takes four lines, write four lines.
-The numeral $2$ denotes $1+1$, so both sides are the same real number.
+By the product rule, $U'(t)=\frac{i}{a}e^{-itA/a}(B-A)e^{itB/a}=\frac{i}{a}e^{-itA/a}Ve^{itB/a}$,
+so $\|U'(t)x\|\le v/a=c$. Put $w=U(t)x$. It stays a unit vector, so
+$\frac{d}{dt}\|w\|^2=2\Re\langle w,w'\rangle=0$. Hence
+\[
+f'=\Re\langle x,w'\rangle=\Re\langle x-fw,\,w'\rangle,\qquad
+\|x-fw\|^2=1-2f\,\Re\langle x,w\rangle+f^2=1-f^2,
+\]
+and Cauchy--Schwarz gives $|f'|\le c\sqrt{1-f^2}$. Finally $\|U(t)x-x\|\le c|t|$ and
+$\|U(t)x-x\|^2=2-2f(t)$, so $1-f(t)\le\frac12c^2t^2$.
+\end{proof}
+
+In words: write $f=\cos\theta$; the angle $\theta$ between $x$ and $U(t)x$ grows at speed at most
+$c$. The third lemma turns this speed limit into a positive number.
+
+\begin{lemma}[Positive score]\label{lem:score}
+Let $K(t)=2(\sin t-t\cos t)/t^3$, with $K(0)=2/3$. Then, for every unit vector $x$,
+\[
+\int_\R K(t)f(t)\,dt\ \ge\ \frac{\pi}{2}\,(1-c^2).
+\]
+\lean{Proof/Score.lean}
+\end{lemma}
+
+\begin{proof}
+\emph{A pointwise bound.} Write $f(t)=\cos\theta$ with $\theta\in[0,\pi]$; Lemma~\ref{lem:speed}
+gives $|f'(t)|\le c\sin\theta$. By Cauchy--Schwarz in $\R^2$,
+\[
+f(t)\cos t-f'(t)\sin t\ \le\ \cos\theta\cos t+c\sin\theta\,|\sin t|
+\ \le\ \sqrt{\cos^2t+c^2\sin^2t}\ =\ \sqrt{1-(1-c^2)\sin^2t},
+\]
+and $\sqrt{1-u}\le1-u/2$ for $0\le u\le1$. So
+\begin{equation}\label{eq:pointwise}
+1-f(t)\cos t+f'(t)\sin t\ \ge\ \tfrac12(1-c^2)\sin^2t.
+\end{equation}
+
+\emph{An identity.} We claim
+\begin{equation}\label{eq:parts}
+\int_\R K(t)f(t)\,dt=\int_\R\frac{1-f(t)\cos t+f'(t)\sin t}{t^2}\,dt.
+\end{equation}
+Both integrals converge absolutely. On the left, $K$ is bounded and $O(t^{-2})$. On the right,
+the numerator is $(1-f)+f(1-\cos t)+f'\sin t$, which is $O(t^2)$ near $0$ by
+Lemma~\ref{lem:speed} (note $|f'|\le c\sqrt{2(1-f)}\le c^2|t|$), and bounded at infinity. Fix
+$\varepsilon>0$. Since $\frac{d}{dt}\frac{\sin t}{t^2}=\frac{\cos t}{t^2}-\frac{2\sin t}{t^3}$,
+integrating by parts on $|t|\ge\varepsilon$ gives
+\[
+\int_{|t|\ge\varepsilon}\frac{f'(t)\sin t}{t^2}\,dt
+=-\bigl(f(\varepsilon)+f(-\varepsilon)\bigr)\frac{\sin\varepsilon}{\varepsilon^2}
+-\int_{|t|\ge\varepsilon}f(t)\Bigl(\frac{\cos t}{t^2}-\frac{2\sin t}{t^3}\Bigr)dt.
+\]
+Adding $\int_{|t|\ge\varepsilon}(1-f\cos t)\,t^{-2}\,dt$ and using
+$\int_{|t|\ge\varepsilon}t^{-2}\,dt=2/\varepsilon$,
+\[
+\int_{|t|\ge\varepsilon}\frac{1-f\cos t+f'\sin t}{t^2}\,dt
+=\int_{|t|\ge\varepsilon}Kf\,dt
++\frac{2\varepsilon-\bigl(f(\varepsilon)+f(-\varepsilon)\bigr)\sin\varepsilon}{\varepsilon^2}.
+\]
+The last term is $O(\varepsilon)$, because $f(\pm\varepsilon)=1-O(\varepsilon^2)$ and
+$\sin\varepsilon=\varepsilon-O(\varepsilon^3)$. Letting $\varepsilon\to0$ proves
+\eqref{eq:parts}.
+
+\emph{Conclusion.} By \eqref{eq:parts}, \eqref{eq:pointwise} and
+$\int_\R(\sin t/t)^2\,dt=\pi$,
+\[
+\int_\R Kf\,dt\ \ge\ \tfrac12(1-c^2)\int_\R\frac{\sin^2t}{t^2}\,dt=\tfrac{\pi}{2}(1-c^2).
+\qedhere
+\]
+\end{proof}
+
+So far $x$ was any unit vector. The last lemma is where the spectrum enters: the score cannot see
+pairs of spectral points that are far apart.
+
+\begin{lemma}[Blind spot]\label{lem:blind}
+The Fourier transform of $K$ vanishes outside $(-1,1)$. Precisely, for every real $\xi$,
+\[
+\int_\R K(t)\,e^{it\xi}\,dt=
+\begin{cases}\pi(1-\xi^2),&|\xi|\le1,\\0,&|\xi|\ge1.\end{cases}
+\]
+Consequently, if $x$ lies in the range of $E_A(S)$ and $y$ in the range of $E_B(T)$, with
+$\operatorname{dist}(S,T)\ge a$, then
+$\int_\R K(t)\,\langle e^{itA/a}x,\,e^{itB/a}y\rangle\,dt=0$.
+\lean{Proof/BlindSpot.lean}
+\end{lemma}
+
+\begin{proof}
+Integrating twice by parts,
+\[
+\int_{-1}^{1}(1-s^2)\cos(ts)\,ds=\frac{4(\sin t-t\cos t)}{t^3},
+\]
+and the sine part vanishes by symmetry, so $K(t)=\frac12\int_{-1}^1(1-s^2)e^{its}\,ds$ is the
+Fourier transform of the continuous function $g(s)=\frac12(1-s^2)$ on $[-1,1]$, extended by $0$.
+Since $K$ is integrable, Fourier inversion gives $\int K(t)e^{it\xi}\,dt=2\pi g(-\xi)$, which is
+the displayed formula; it vanishes at $\xi=\pm1$ too.
+
+For matrices, expand $x=\sum_jx_j$ and $y=\sum_ky_k$ in eigenvectors, with $Ax_j=\lambda_jx_j$,
+$\lambda_j\in S$, and $By_k=\mu_ky_k$, $\mu_k\in T$. Then
+\[
+\langle e^{itA/a}x,e^{itB/a}y\rangle=\sum_{j,k}e^{it(\mu_k-\lambda_j)/a}\langle x_j,y_k\rangle,
+\]
+and every term integrates to zero against $K$, because $|\mu_k-\lambda_j|/a\ge1$. For general
+operators see Remark~\ref{rem:unbounded}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-This is Lemma~\ref{lem:example}.
+Let $x$ be a unit vector in the range of $P$. Since
+\[
+\langle x,U(t)x\rangle=\langle e^{itA/a}x,\,e^{itB/a}x\rangle,
+\]
+Lemma~\ref{lem:score} gives
+\[
+\frac{\pi}{2}(1-c^2)\le
+\Re\int_\R K(t)\,\langle e^{itA/a}x,\,e^{itB/a}Qx\rangle\,dt
++\Re\int_\R K(t)\,\langle e^{itA/a}x,\,e^{itB/a}(I-Q)x\rangle\,dt.
+\]
+By Lemma~\ref{lem:small}, $(I-Q)x$ lies in the range of $E_B(\Sigma_v)$, and
+$\operatorname{dist}(\sigma,\Sigma_v)\ge a$, so the second integral vanishes by
+Lemma~\ref{lem:blind}. The first is at most $\|K\|_1\|Qx\|$. Hence $\|Qx\|\ge\gamma$, so
+$\|(I-Q)x\|^2=1-\|Qx\|^2\le1-\gamma^2$; that is, $\|(I-Q)P\|\le\sqrt{1-\gamma^2}$. Swapping the
+roles of $\sigma$ and $\Sigma$, and of $P,Q$ with $I-P,I-Q$, gives
+$\|Q(I-P)\|\le\sqrt{1-\gamma^2}$ in the same way. Now
+\[
+P-Q=(I-Q)P-Q(I-P),
+\]
+and the two terms act on the orthogonal subspaces $\operatorname{ran}P$ and
+$\operatorname{ran}(I-P)$ and land in the orthogonal subspaces $\operatorname{ran}(I-Q)$ and
+$\operatorname{ran}Q$. So for every $z$, using $\|(I-Q)Pz\|^2\le(1-\gamma^2)\|Pz\|^2$ and
+$\|Q(I-P)z\|^2\le(1-\gamma^2)\|(I-P)z\|^2$,
+\[
+\|(P-Q)z\|^2=\|(I-Q)Pz\|^2+\|Q(I-P)z\|^2\le(1-\gamma^2)\|z\|^2,
+\]
+and $\|P-Q\|\le\sqrt{1-\gamma^2}<1$. Example~\ref{ex:boundary} shows that $1/2$ cannot be
+replaced by anything larger.
 \end{proof}
 
 % Say why the punchline works, then what the proof does not give.
-\begin{remark}
-The proof uses nothing about $\R$ beyond its numerals, so the same line gives $1+1=2$ in every
-ring. It says nothing about whether $1+1\neq0$, which fails in $\mathbb{Z}/2\mathbb{Z}$.
+\begin{remark}[Why $1/2$]
+The threshold enters at one place: the drift speed $c=v/(d-v)$ must be below $1$, the speed of
+the kernel's clock. At $c=1$ the vector can turn in step with the clock, the pointwise bound
+\eqref{eq:pointwise} gives nothing, and Example~\ref{ex:boundary} shows this really happens.
 \end{remark}
 
-\section{Open questions}
+\begin{remark}[What the proof does not give]
+The bound $\|P-Q\|\le\sqrt{1-\gamma^2}$ is far from sharp. With $\|K\|_1\approx3.872$, computed
+numerically by \texttt{scripts/kernel\_l1\_norm.py}, $\gamma\le\pi/(2\|K\|_1)\approx0.406$, so the bound never drops below $0.914$, even
+as $V\to0$: it says the subspaces are less than a right angle apart, not that they are close.
+Estimates of the form $\delta\|EF\|\le c\,\|E(A-B)F\|$ with a universal constant~\cite{bdm-1983}
+give $\|P-Q\|=O(\|V\|/d)$ and are far better for small $V$; the point of the theorem is the
+threshold.
+\end{remark}
+
+\begin{remark}[Unbounded operators]\label{rem:unbounded}
+Four points need care when $A$ is unbounded; the rest is unchanged.
+
+(a) Since $V$ is bounded, $B$ is self-adjoint with $\operatorname{dom}B=\operatorname{dom}A$, so
+$E_B$ and the group $e^{itB/a}$ exist, and the group preserves $\operatorname{dom}A$.
+
+(b) In Lemma~\ref{lem:small}, $R=(A-\lambda)^{-1}$ maps into $\operatorname{dom}A$, so $I+RV$ maps
+$\operatorname{dom}A$ onto itself and $B-\lambda=(A-\lambda)(I+RV)$ holds on $\operatorname{dom}A$, with
+bounded inverse $(I+RV)^{-1}R$.
+
+(c) In Lemma~\ref{lem:speed}, the product rule gives the derivative of $U(t)x$ for
+$x\in\operatorname{dom}A$, hence
+$U(t)x-x=\int_0^t\frac{i}{a}e^{-isA/a}Ve^{isB/a}x\,ds$. Both sides are bounded in $x$, so the
+identity extends to every $x$ by density: $t\mapsto U(t)x$ is continuously differentiable with
+$U'(t)x=\frac{i}{a}e^{-itA/a}Ve^{itB/a}x$ for all $x$, including the vectors of
+$\operatorname{ran}P$ that lie outside $\operatorname{dom}A$.
+
+(d) In Lemma~\ref{lem:blind}, fix $N$, cover $[-N,N)$ by disjoint half-open cells $I_j$ of length
+$1/N$, and put $x_j=E_A(I_j\cap S)x$ and $y_k=E_B(I_k\cap T)y$, choosing $\lambda_j\in I_j\cap S$ and
+$\mu_k\in I_k\cap T$ and skipping empty cells. Then $|\mu_k-\lambda_j|\ge a$, so
+$F_N(t)=\sum_{j,k}e^{it(\mu_k-\lambda_j)/a}\langle x_j,y_k\rangle$ integrates to zero against $K$,
+and $|F_N(t)|\le\|x\|\|y\|$ by orthogonality. Since
+$\|e^{itA/a}E_A([-N,N))x-\sum_je^{it\lambda_j/a}x_j\|\le|t|\,\|x\|/(aN)$, likewise for $y$, and
+$E_A([-N,N))x\to x$, $F_N(t)\to\langle e^{itA/a}x,e^{itB/a}y\rangle$ for every $t$; dominated
+convergence with weight $|K|$ gives the claim.
+
+Nothing was assumed about the rank of $V$ or about how $\sigma$ and $\Sigma$ sit inside each other.
+\end{remark}
+
+\section{Open questions}\label{sec:open}
 
 % What remains open, stated as precisely as Question~\ref{q:main}.
 \begin{question}
-Placeholder: the next question this result raises.
+Find the smallest function $\psi$ on $[0,\frac12)$ with $\|P-Q\|\le\psi(\|V\|/d)$ for all $A$ and
+$V$. The theorem says $\psi<1$; the proof above gives no useful bound for small $\|V\|/d$.
+\end{question}
+
+\begin{question}[Off-diagonal perturbations]
+If $V$ is off-diagonal with respect to $\operatorname{ran}P\oplus\operatorname{ran}(I-P)$, is
+$\|V\|<\frac{\sqrt3}{2}\,d$ enough for $\|P-Q\|<1$? This is problem SP-02 of the
+catalog~\cite{nla-catalog}.
 \end{question}
 
 \section*{Acknowledgments}
@@ -93,7 +330,9 @@ Placeholder.
 
 \section*{AI disclosure}
 
-% Left blank on purpose. Say what the AI found, what the author checked, and who is responsible.
+% What the AI found, what the author checked, and who is responsible.
+Placeholder: which AI systems found and checked the argument, what the author verified, and that
+the author takes responsibility for the contents.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

@@ -6,25 +6,56 @@ Authors: Ezzeri Esa
 
 module
 
-public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Analysis.CStarAlgebra.Matrix
 
 /-!
-# One plus one is two (Challenge)
+# The half-gap threshold for spectral-subspace rotation (Challenge)
 
-The statement alone. This is the only Lean file a reader has to trust, so it keeps three rules:
-it imports only Mathlib, it defines inline every term it uses, and it leaves exactly one proof hole
-for each theorem listed in `comparator.json`. (`scripts/check_boundary.py` counts every occurrence
-of the hole's keyword in this file, comments included.)
+OpenProblemsInNLA, SP-01, in its finite-dimensional setting. Let `A` be a Hermitian matrix whose
+eigenvalues split into two nonempty sets `σ` and `τ` at distance at least `d > 0`, and let `V` be
+Hermitian with operator norm below half of `d`. Let `P` project onto the eigenvectors of `A` with
+eigenvalues in `σ`, and `Q` onto the eigenvectors of `A + V` with eigenvalues closer than half of
+`d` to `σ`. Then `‖P - Q‖ < 1`: no vector of either range is perpendicular to the other range.
 
-Placeholder: replace this docstring and the statement below with the result.
+Norms are operator norms (`Matrix.Norms.L2Operator`). This is the only Lean file a reader has to
+trust: it imports only Mathlib, defines inline every term it uses, and leaves exactly one proof
+hole for the theorem listed in `comparator.json`. (`scripts/check_boundary.py` counts every
+occurrence of the hole's keyword in this file, comments included.)
 -/
 
 @[expose] public section
 
-namespace Result
+namespace NLA.SP01
 
-/-- **Main theorem.** One plus one is two, in the real numbers. -/
-theorem main_theorem : (1 : ℝ) + 1 = 2 := by
+open Matrix
+open scoped Matrix.Norms.L2Operator
+
+variable {n : ℕ}
+
+open scoped Classical in
+/-- The spectral projection `E_A(S)` of a Hermitian matrix `A` onto its eigenvalues in `S`:
+`U diag(1_S(λ_i)) U*`, where `A = U diag(λ_i) U*` is Mathlib's spectral decomposition. -/
+noncomputable def spectralProjection (A : Matrix (Fin n) (Fin n) ℂ) (hA : A.IsHermitian)
+    (S : Set ℝ) : Matrix (Fin n) (Fin n) ℂ :=
+  (hA.eigenvectorUnitary : Matrix (Fin n) (Fin n) ℂ) *
+    diagonal (fun i => if hA.eigenvalues i ∈ S then (1 : ℂ) else 0) *
+    star (hA.eigenvectorUnitary : Matrix (Fin n) (Fin n) ℂ)
+
+/-- `O_r(S)`: the real numbers closer than `r` to some point of `S`. -/
+def openNeighborhood (S : Set ℝ) (r : ℝ) : Set ℝ :=
+  {x | ∃ s ∈ S, |x - s| < r}
+
+/-- **SP-01 for Hermitian matrices.** If the eigenvalues of `A` split into nonempty sets `σ`
+and `τ` at distance at least `d > 0`, and the Hermitian perturbation `V` has norm below half of
+`d`, then the spectral projections `P = E_A(σ)` and `Q = E_{A+V}(O_{d/2}(σ))` satisfy
+`‖P - Q‖ < 1`. -/
+theorem half_gap_threshold (A V : Matrix (Fin n) (Fin n) ℂ) (hA : A.IsHermitian)
+    (hV : V.IsHermitian) (σ τ : Set ℝ) (hσ : σ.Nonempty) (hτ : τ.Nonempty)
+    (hspec : Set.range hA.eigenvalues = σ ∪ τ) (d : ℝ) (hd : 0 < d)
+    (hsep : ∀ s ∈ σ, ∀ t ∈ τ, d ≤ |s - t|) (hV_lt : ‖V‖ < d / 2) :
+    ‖spectralProjection A hA σ -
+        spectralProjection (A + V) (hA.add hV) (openNeighborhood σ (d / 2))‖ < 1 := by
   sorry
 
-end Result
+end NLA.SP01

@@ -7,11 +7,14 @@ Authors: Ezzeri Esa
 module
 
 public import Proof.Defs
-public import Proof.ExampleLemma
+public import Proof.SmallMoves
+public import Proof.SpeedLimit
+public import Proof.Score
+public import Proof.BlindSpot
 public import Proof.Main
 
 /-!
 # Proof library
 
-Root module: imports every file under `lean/Proof/`: `Defs`, one file per paper lemma, and `Main`.
+Root module: imports every file under `lean/Proof/`, one per paper lemma plus `Defs` and `Main`.
 -/
