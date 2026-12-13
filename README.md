@@ -5,7 +5,7 @@ closed pieces at distance d, does every self-adjoint perturbation of norm below 
 spectral subspace of each piece less than a right angle away from where it was? This repository
 answers yes, and holds the answer twice:
 
-    paper/   the proof for people: paper/paper.pdf, 5 pages, for every self-adjoint operator
+    paper/   the proof for people: paper/paper.pdf, 12 pages, for every self-adjoint operator
     lean/    the proof for Lean: Hermitian matrices, the problem's finite-dimensional setting
 
 The two halves share names. Each lemma in the paper is proved in a Lean file of the same name:
@@ -15,17 +15,20 @@ Lemma 2.2, "Speed limit", lives in `lean/Proof/SpeedLimit.lean`. `BLUEPRINT.md` 
 
 | Part | State |
 |---|---|
-| Paper | written; reviewed by an independent AI referee, no gap found, fixes applied (`reviews/`); no human review yet |
-| Lean statement, `lean/Challenge.lean` | written; the statement-only boundary check passes |
-| Lean proof | the skeleton compiles; six statements in five files are open |
+| Paper | final; the unbounded case in full; two readability passes, merged and re-checked; two independent AI readers found no step to reconstruct; reviewed by an independent AI referee (`reviews/`); no human review |
+| Lean statement, `lean/Challenge.lean` | two theorems: the threshold and its sharpness; the full boundary check passes |
+| Lean threshold | Lemmas 2.1–2.4 and the strict bound proved for Hermitian matrices using only the three standard axioms |
+| Lean sharpness | proved for every d > 0: at ‖V‖ = d/2 the conclusion fails, ‖P − Q‖ = 1; only the three standard axioms |
 
 | Paper | Lean file | Proof |
 |---|---|---|
-| Lemma 2.1, Small moves | `lean/Proof/SmallMoves.lean` | open |
-| Lemma 2.2, Speed limit | `lean/Proof/SpeedLimit.lean` | open |
-| Lemma 2.3, Positive score | `lean/Proof/Score.lean` | open |
-| Lemma 2.4, Blind spot | `lean/Proof/BlindSpot.lean` | open |
-| Theorem 1.2 | `lean/Proof/Main.lean` | open |
+| Lemma 2.1, Small moves | `lean/Proof/SmallMoves.lean` | proved |
+| Lemma 2.2, Speed limit | `lean/Proof/SpeedLimit.lean` | proved |
+| Lemma 2.3, Positive score | `lean/Proof/Score.lean` | proved |
+| Lemma 2.4, Blind spot | `lean/Proof/BlindSpot.lean` | proved (the Fourier statement; its matrix form is part of `Main`) |
+| Facts about the kernel | `lean/Proof/Kernel.lean` | proved |
+| Theorem 1.2 | `lean/Proof/Main.lean` | proved |
+| Example 1.3, sharpness | `lean/Proof/Sharpness.lean` | written, build pending |
 
 ## Main results
 
@@ -34,6 +37,8 @@ Lemma 2.2, "Speed limit", lives in `lean/Proof/SpeedLimit.lean`. `BLUEPRINT.md` 
   d > 0, and `V` Hermitian with ‖V‖ < d/2. Let P project onto the eigenvectors of `A` with
   eigenvalues in σ, and Q onto those of `A + V` with eigenvalues closer than d/2 to σ. Then
   ‖P − Q‖ < 1.
+- `NLA.SP01.half_gap_threshold_sharp` gives a two-dimensional example for every d > 0
+  with ‖V‖ = d/2 and ‖P − Q‖ = 1. Its Lean check is pending.
 
 The paper proves the same for every self-adjoint operator, bounded or not, and shows the constant
 1/2 cannot be improved: `A = diag(0, d)` and `V = diag(d/2, −d/2)` give ‖P − Q‖ = 1.
@@ -44,10 +49,10 @@ The tree of the `math` template, filled in for SP-01:
 
     paper/paper.tex        the paper; paper.pdf is built from it
     paper/figures/         interlace.tex (the spectrum), score.tex (the proof in one picture)
-    lean/Challenge.lean    the statement alone, with one proof hole
-    lean/Solution.lean     the same statement, proved from the library
-    lean/Proof/            Defs, SmallMoves, SpeedLimit, Score, BlindSpot, Main
-    comparator.json        checks NLA.SP01.half_gap_threshold; the three standard axioms
+    lean/Challenge.lean    the two statements, each with one proof hole
+    lean/Solution.lean     the same two statements, with proofs from the library
+    lean/Proof/            Defs, Kernel, SmallMoves, SpeedLimit, Score, BlindSpot, Main, Sharpness
+    comparator.json        checks both main results with the three standard axioms
     scripts/               the boundary check, the negative control and Comparator
     reviews/               independent audits of the paper
     scripts/kernel_l1_norm.py  reproduces the paper's one computed number, ‖K‖₁ ≈ 3.872
@@ -56,8 +61,8 @@ The tree of the `math` template, filled in for SP-01:
 
 `lean/Challenge.lean` is the only Lean file a reader has to trust: it imports only Mathlib,
 defines inline the two terms it uses (`spectralProjection`, `openNeighborhood`) and leaves one
-proof hole. `lean/Solution.lean` repeats it word for word and proves it from `lean/Proof/`, using
-only `propext`, `Quot.sound` and `Classical.choice`.
+proof hole per theorem. `lean/Solution.lean` repeats both statements word for word and supplies
+the proofs from `lean/Proof/`. The only permitted axioms are `propext`, `Quot.sound` and `Classical.choice`.
 
 ## Build and verify
 
@@ -70,9 +75,13 @@ only `propext`, `Quot.sound` and `Classical.choice`.
 
 ## Verification
 
+These runs predate the addition of the sharpness statement.
+
 | Revision | Toolchain | Build | Boundary check | Negative control | Date |
 |---|---|---|---|---|---|
 | before the first SP-01 commit | v4.37.0-rc1 | 5,903 jobs, 4.9 s | statement only: passed | not yet (proofs open) | 2026-12-12 |
+| working tree on ff6d63f, uncommitted | v4.37.0-rc1 | 6,213 jobs | full: passed; axioms `Classical.choice`, `Quot.sound`, `propext` | `‖V‖ < d` rejected (LOCAL=1, no sandbox) | 2026-12-13 |
+| 4cf05e7 (Lean as committed: threshold and sharpness) | v4.37.0-rc1 | 6,215 jobs, 15.7 s, own modules rebuilt | full: passed for both theorems; axioms `Classical.choice`, `Quot.sound`, `propext` | `‖V‖ < d` rejected (LOCAL=1, no sandbox) | 2026-12-13 |
 
 ## Novelty and audience
 

@@ -1,17 +1,15 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# Palomar reads this file. Values marked "Placeholder" are for the author to fill in.
 version: "v0.4"
 
 project:
-  name: "The half-gap threshold for spectral-subspace rotation"
+  name: "The half-gap threshold for spectral-subspace rotation, for Hermitian matrices"
   description: >-
-    If the eigenvalues of a Hermitian matrix A split into two nonempty sets at
-    distance at least d > 0, and V is Hermitian with operator norm below d/2,
-    then the spectral projection of A onto the first set and the spectral
-    projection of A + V onto the eigenvalues within d/2 of it differ by less
-    than 1 in operator norm. This is problem SP-01 of OpenProblemsInNLA in its
-    finite-dimensional setting; the accompanying paper proves it for every
-    self-adjoint operator and shows the constant 1/2 is optimal.
+    Let A be a Hermitian matrix whose eigenvalues split into two groups at distance d, and let V be
+    Hermitian with ‖V‖ < d/2. Then the spectral subspace of each group turns by less than a right angle:
+    the spectral projections P of A for the group and Q of A + V for the eigenvalues within d/2 of it
+    satisfy ‖P − Q‖ < 1. The constant 1/2 is sharp: for A = diag(0, d) and V = diag(d/2, −d/2), both
+    eigenvalues meet at the midpoint d/2 and ‖P − Q‖ = 1. This answers, for matrices of every size, a
+    question of Kostrykin, Makarov and Motovilov; the best earlier constant was 0.4548.
   authors:
     - "Ezzeri Esa"
   responsible_maintainers:
@@ -23,6 +21,21 @@ classification:
   msc2020: ["47A55", "15A42"]
 
 sources:
+  - title: "The half-gap theorem for spectral subspaces"
+    authors:
+      - "Ezzeri Esa"
+    type: "original-proof"
+    id: "https://github.com/savarin/NLA-SP-01-subspace-rotation-threshold"
+    location: "paper/paper.pdf and the Lean proof in this repository"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      The paper proves the half-gap threshold for all self-adjoint operators, including
+      unbounded ones, and shows that 1/2 cannot be lowered. The Lean proof formalizes both
+      statements for Hermitian matrices.
+      GPT 6.3 Astra constructs the proof. Claude Opus 5.5 formalizes it in Lean. The author
+      directs the research, verification and exposition. The proof has not been examined in
+      depth by human experts; the novelty of its ideas has not been established.
   - title: "SP-01: The sharp generic threshold for spectral-subspace rotation"
     authors:
       - "Alex Townsend (catalog maintainer)"
@@ -61,27 +74,34 @@ status:
     Hermitian matrices of every size. The operator case, including unbounded
     A, is proved in the paper but not formalized: Mathlib has no spectral
     measures for unbounded self-adjoint operators.
-  sorry_count: 6
+  sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
     - declaration: "NLA.SP01.half_gap_threshold"
       file: "lean/Solution.lean"
-      sorry_count: 6
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "NLA.SP01.half_gap_threshold_sharp"
+      file: "lean/Solution.lean"
+      sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
 
 automation:
   methods:
     - method: "agent"
-      models: ["Placeholder: model names"]
-      framework: "Placeholder: the agent framework"
+      models: ["GPT 6.3 Astra", "Claude Opus 5.5"]
+      framework: "Codex and Claude Code"
       tool_setup: >-
-        Placeholder: the tools the agents used.
+        Agents constructed, reviewed and wrote up the proof, and wrote the Lean formalization,
+        checked with full Lake builds, the boundary and axiom checks and Comparator.
       prompting_notes: >-
-        Placeholder: what the agents were given.
+        The agents were given the catalog problem, the reviewed proof sources and this
+        repository's conventions.
   notes: >-
-    Placeholder: who did what, human and AI.
+    GPT 6.3 Astra constructs the proof. Claude Opus 5.5 formalizes it in Lean. The author directs the research, verification and exposition. The proof has not been examined in depth by human experts; the novelty of its ideas has not been established.
 
 fidelity:
   divergences: >-
@@ -95,9 +115,13 @@ fidelity:
 review:
   status: "agent-reviewed"
   reviewers:
-    - "Placeholder"
+    - "GPT 6.3 Astra"
+    - "Claude Opus 5.5"
   notes: >-
-    Placeholder: the Lean proof is not finished; record reviews when it is.
+    Both statements passed the full boundary and axiom check and the negative
+    control on 2026-12-13. The written proof was reviewed by an independent AI
+    referee and the final paper passed two fresh-reader tests by AI agents; see
+    reviews/. No human review.
 
 alignment:
   namespace: "NLA.SP01"
@@ -105,6 +129,13 @@ alignment:
     - source: "OpenProblemsInNLA SP-01, problem statement"
       lean: "NLA.SP01.half_gap_threshold"
       module: "Solution"
-      status: "in-progress"
+      status: "proved"
       note: >-
-        Finite-dimensional setting; see fidelity.divergences.
+        The strict matrix bound. See fidelity.divergences.
+    - source: "SP-01, Example 1.3 in the accompanying paper"
+      lean: "NLA.SP01.half_gap_threshold_sharp"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        At norm d/2 both perturbed eigenvalues land on the boundary of the open
+        window, so the new projection is zero and the distance is 1.
