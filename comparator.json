@@ -2,7 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "NLA.SP01.half_gap_threshold"
+    "NLA.SP01.half_gap_threshold",
+    "NLA.SP01.half_gap_threshold_sharp"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],

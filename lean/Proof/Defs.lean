@@ -9,6 +9,7 @@ module
 public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
 # Definitions
@@ -37,9 +38,10 @@ noncomputable def spectralProjection (A : Matrix (Fin n) (Fin n) ℂ) (hA : A.Is
 def openNeighborhood (S : Set ℝ) (r : ℝ) : Set ℝ :=
   {x | ∃ s ∈ S, |x - s| < r}
 
-/-- The kernel `K(t) = 2 (sin t - t cos t) / t³`, with its limit `2/3` at `t = 0`. Its Fourier
-transform is `π (1 - ξ²)` on `[-1, 1]` and zero outside. -/
+/-- The kernel `K(t) = ½ ∫_{-1}^{1} (1 - s²) cos(t s) ds`. For `t ≠ 0` it equals
+`2 (sin t - t cos t) / t³` (`Proof.kernel_eq`), the paper's formula, and `K(0) = 2/3`. Defining it
+as an integral makes it continuous and shows at once that it is a Fourier transform. -/
 noncomputable def kernel (t : ℝ) : ℝ :=
-  if t = 0 then 2 / 3 else 2 * (Real.sin t - t * Real.cos t) / t ^ 3
+  (1 / 2) * ∫ s in (-1 : ℝ)..1, (1 - s ^ 2) * Real.cos (t * s)
 
 end Proof

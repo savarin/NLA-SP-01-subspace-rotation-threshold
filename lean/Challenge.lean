@@ -19,9 +19,8 @@ eigenvalues in `σ`, and `Q` onto the eigenvectors of `A + V` with eigenvalues c
 `d` to `σ`. Then `‖P - Q‖ < 1`: no vector of either range is perpendicular to the other range.
 
 Norms are operator norms (`Matrix.Norms.L2Operator`). This is the only Lean file a reader has to
-trust: it imports only Mathlib, defines inline every term it uses, and leaves exactly one proof
-hole for the theorem listed in `comparator.json`. (`scripts/check_boundary.py` counts every
-occurrence of the hole's keyword in this file, comments included.)
+trust. It imports only Mathlib, defines inline every term it uses, and leaves one proof hole
+for each of the two theorems listed in `comparator.json`.
 -/
 
 @[expose] public section
@@ -56,6 +55,16 @@ theorem half_gap_threshold (A V : Matrix (Fin n) (Fin n) ℂ) (hA : A.IsHermitia
     (hsep : ∀ s ∈ σ, ∀ t ∈ τ, d ≤ |s - t|) (hV_lt : ‖V‖ < d / 2) :
     ‖spectralProjection A hA σ -
         spectralProjection (A + V) (hA.add hV) (openNeighborhood σ (d / 2))‖ < 1 := by
+  sorry
+
+/-- **The threshold is sharp.** For every `d > 0` there are 2 × 2 Hermitian matrices meeting every
+hypothesis of `half_gap_threshold` except that `‖V‖ = d / 2`, for which `‖P - Q‖ = 1`. -/
+theorem half_gap_threshold_sharp (d : ℝ) (hd : 0 < d) :
+    ∃ (A V : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.IsHermitian) (hV : V.IsHermitian) (σ τ : Set ℝ),
+      σ.Nonempty ∧ τ.Nonempty ∧ Set.range hA.eigenvalues = σ ∪ τ ∧
+      (∀ s ∈ σ, ∀ t ∈ τ, d ≤ |s - t|) ∧ ‖V‖ = d / 2 ∧
+      ‖spectralProjection A hA σ -
+        spectralProjection (A + V) (hA.add hV) (openNeighborhood σ (d / 2))‖ = 1 := by
   sorry
 
 end NLA.SP01

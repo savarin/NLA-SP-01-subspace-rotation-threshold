@@ -12,9 +12,10 @@ public import Proof.SpeedLimit
 public import Proof.Score
 public import Proof.BlindSpot
 public import Proof.Main
+public import Proof.Sharpness
 
 /-!
 # Proof library
 
-Root module: imports every file under `lean/Proof/`, one per paper lemma plus `Defs` and `Main`.
+The root module imports the matrix proof and the boundary example.
 -/

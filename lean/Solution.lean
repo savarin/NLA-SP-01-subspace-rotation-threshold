@@ -11,7 +11,7 @@ public import Proof
 /-!
 # The half-gap threshold for spectral-subspace rotation (Solution)
 
-Repeats `Challenge.lean` word for word, definitions included, and proves the theorem from the
+Repeats `Challenge.lean` word for word, definitions included, and proves both theorems from the
 proof library under `lean/Proof/`.
 -/
 
@@ -48,5 +48,15 @@ theorem half_gap_threshold (A V : Matrix (Fin n) (Fin n) ℂ) (hA : A.IsHermitia
     ‖spectralProjection A hA σ -
         spectralProjection (A + V) (hA.add hV) (openNeighborhood σ (d / 2))‖ < 1 :=
   Proof.half_gap_threshold A V hA hV σ τ hσ hτ hspec d hd hsep hV_lt
+
+/-- **The threshold is sharp.** For every `d > 0` there are 2 × 2 Hermitian matrices meeting every
+hypothesis of `half_gap_threshold` except that `‖V‖ = d / 2`, for which `‖P - Q‖ = 1`. -/
+theorem half_gap_threshold_sharp (d : ℝ) (hd : 0 < d) :
+    ∃ (A V : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.IsHermitian) (hV : V.IsHermitian) (σ τ : Set ℝ),
+      σ.Nonempty ∧ τ.Nonempty ∧ Set.range hA.eigenvalues = σ ∪ τ ∧
+      (∀ s ∈ σ, ∀ t ∈ τ, d ≤ |s - t|) ∧ ‖V‖ = d / 2 ∧
+      ‖spectralProjection A hA σ -
+        spectralProjection (A + V) (hA.add hV) (openNeighborhood σ (d / 2))‖ = 1 := by
+  exact Proof.half_gap_threshold_sharp d hd
 
 end NLA.SP01
