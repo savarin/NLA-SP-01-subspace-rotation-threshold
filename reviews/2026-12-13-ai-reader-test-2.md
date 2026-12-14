@@ -14,5 +14,5 @@
      bounded self-adjoint V, ‖V‖ < d/2).
    - Exact checks of the examples: the sharpness example, the kernel value K(2π) = −1/(2π²), the scale of the
      bound, the unbounded example, and the frequency at the nearest point of the perturbed spectrum.
-5. **What was not checked:** the quadrature for ‖K‖₁, reproduced from the saved output as numerical evidence
-   without a certified error bound.
+5. **What was not checked:** the quadrature for ‖K‖₁: the script was rerun and matched the saved output, as
+   numerical evidence without a certified error bound.

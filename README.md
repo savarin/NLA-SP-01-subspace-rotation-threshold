@@ -56,7 +56,7 @@ The tree of the `math` template, filled in for SP-01:
     lean/Proof/            Defs, Kernel, SmallMoves, SpeedLimit, Score, BlindSpot, Main, Sharpness
     comparator.json        checks both main results with the three standard axioms
     scripts/               the boundary check, the negative control and Comparator
-    reviews/               independent audits of the paper
+    reviews/               audits of the paper: who, what and which revision
     scripts/kernel_l1_norm.py  reproduces the paper's one computed number, ‖K‖₁ ≈ 3.872
 
 ## Trust boundary
@@ -77,9 +77,10 @@ the proofs from `lean/Proof/`. The only permitted axioms are `propext`, `Quot.so
 
 ## Verification
 
-The first two rows predate the sharpness statement; the others cover both theorems. No Lean or build file has
-changed since 4cf05e7; later commits change only the records, so each run below also covers the Lean of every
-later commit. The last two rows are Palomar's mechanical verification of the commits submitted to it.
+The first two rows predate the sharpness statement; the later rows cover both theorems. No Lean source, Lake file,
+toolchain, Comparator configuration or script has changed since 4cf05e7, so the runs from 4cf05e7 on also cover
+the Lean of every later commit. The last two rows are Palomar's mechanical verification of the commits submitted
+to it.
 
 | Revision | Toolchain | Build | Boundary check | Negative control | Date |
 |---|---|---|---|---|---|
@@ -92,9 +93,8 @@ later commit. The last two rows are Palomar's mechanical verification of the com
 ## Novelty and audience
 
 The best constant for this question in print is 0.4548 (Seelmann, 2018); the catalog lists the
-problem as open. The proof has not yet been examined by human experts, and its novelty has not
-been established. The paper is for readers who know the spectral theorem and the Fourier
-transform.
+problem as open. GPT 6.3 Astra constructs the proof. Claude Opus 5.5 formalizes it in Lean. The author directs the research, verification and exposition. The proof has not been examined in depth by human experts; the novelty of its ideas has not been established. It has been checked by AI agents; see [reviews/](reviews/README.md).
+The paper is for readers who know the spectral theorem and the Fourier transform.
 
 ## Template
 

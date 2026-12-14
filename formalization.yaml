@@ -4,10 +4,10 @@ version: "v0.4"
 project:
   name: "The half-gap threshold for spectral-subspace rotation, for Hermitian matrices"
   description: >-
-    Let A be a Hermitian matrix whose eigenvalues split into two groups at distance d, and let V be
-    Hermitian with ‖V‖ < d/2. Then the spectral subspace of each group turns by less than a right angle:
-    the spectral projections P of A for the group and Q of A + V for the eigenvalues within d/2 of it
-    satisfy ‖P − Q‖ < 1. The constant 1/2 is sharp: for A = diag(0, d) and V = diag(d/2, −d/2), both
+    Let A be a Hermitian matrix whose eigenvalues split into two nonempty groups at distance at least
+    d > 0, and let V be Hermitian with operator norm ‖V‖ < d/2. Then the spectral subspace of each group
+    turns by less than a right angle: the spectral projections P of A for the group and Q of A + V for
+    the eigenvalues closer than d/2 to it satisfy ‖P − Q‖ < 1. The constant 1/2 is sharp: for A = diag(0, d) and V = diag(d/2, −d/2), both
     eigenvalues meet at the midpoint d/2 and ‖P − Q‖ = 1. This answers, for matrices of every size, a
     question of Kostrykin, Makarov and Motovilov; the best earlier constant was 0.4548.
   authors:
@@ -31,7 +31,7 @@ sources:
     author_endorsement: "participated"
     note: >-
       The paper proves the half-gap threshold for all self-adjoint operators, including
-      unbounded ones, and shows that 1/2 cannot be lowered. The Lean proof formalizes both
+      unbounded ones, and shows that 1/2 cannot be increased. The Lean proof formalizes both
       statements for Hermitian matrices.
       GPT 6.3 Astra constructs the proof. Claude Opus 5.5 formalizes it in Lean. The author
       directs the research, verification and exposition. The proof has not been examined in
@@ -118,12 +118,13 @@ review:
     - "GPT 6.3 Astra"
     - "Claude Opus 5.5"
   notes: >-
-    Both statements passed the full boundary and axiom check and the negative
-    control on 2026-12-13 at 4cf05e7; no Lean file has changed since. The paper
-    audits read different revisions: an AI referee the first draft, an AI
-    mathematics check the merged revision, and two independent AI reader tests
-    the round-two revision, whose text the final paper keeps. reviews/README.md
-    names the revision and scope of each. No human review.
+    Both statements passed the full boundary and axiom check on 2026-12-13 at
+    4cf05e7, and the negative control rejected a weakened threshold statement; no
+    Lean file has changed since. The paper audits covered three revisions: an AI
+    referee read the first draft; the agent that assembled the merged revision
+    checked its mathematics and ran its first reader test; two independent AI
+    reader tests read the round-two revision, whose text the final paper keeps.
+    reviews/README.md names the revision and scope of each. No human review.
 
 alignment:
   namespace: "NLA.SP01"
