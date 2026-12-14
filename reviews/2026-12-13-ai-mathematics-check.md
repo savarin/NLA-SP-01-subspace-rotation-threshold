@@ -4,7 +4,8 @@
 2. **What was read:** the merged revision, between the first draft and the final paper: `paper.tex`, 725 lines,
    11 pages, SHA-256 `b300f35cee333c4852e30081d97e5b448b94cf9a296317ae7dcea44a5b45830a`. It already contains the
    argument for unbounded operators (Section 3). Each step was also traced to the reviewed source it was merged from.
-3. **Who:** Codex, an AI agent commissioned for this check, with no part in writing the paper. Not a human review.
+3. **Who:** Codex, the AI agent that assembled this merged revision from two readability passes; it took no part in
+   writing the proof. Not a human review.
 4. **What was checked**
    - The statement: A self-adjoint on a complex Hilbert space, possibly unbounded; two nonempty closed spectral
      sets at distance d > 0; V bounded self-adjoint with ‖V‖ < d/2; Q taken on the open d/2 window.
