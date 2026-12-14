@@ -48,7 +48,7 @@ the same with σ and τ swapped; then ‖P − Q‖ ≤ √(1 − γ²) < 1.
 | Kernel facts (support) | `lean/Proof/Kernel.lean` | `Proof.kernel_eq`, `Proof.integrable_kernel` | proved |
 | Theorem 1.2 | `lean/Proof/Main.lean` | `Proof.half_gap_threshold` (via `score_drift`, `integral_kernel_drift_eq_zero`, `visible_bound`, `half_gap_aux`) | proved |
 | Strict threshold | `lean/Challenge.lean`, restated in `lean/Solution.lean` | `NLA.SP01.half_gap_threshold` | proved |
-| Example 1.3, sharpness | `lean/Proof/Sharpness.lean` | `Proof.half_gap_threshold_sharp` → `NLA.SP01.half_gap_threshold_sharp` | written, build pending |
+| Example 1.3, sharpness | `lean/Proof/Sharpness.lean` | `Proof.half_gap_threshold_sharp` → `NLA.SP01.half_gap_threshold_sharp` | proved; verified with the threshold (README, Verification) |
 
 ## Pitfalls
 

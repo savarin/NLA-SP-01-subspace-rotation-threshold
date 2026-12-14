@@ -119,9 +119,11 @@ review:
     - "Claude Opus 5.5"
   notes: >-
     Both statements passed the full boundary and axiom check and the negative
-    control on 2026-12-13. The written proof was reviewed by an independent AI
-    referee and the final paper passed two fresh-reader tests by AI agents; see
-    reviews/. No human review.
+    control on 2026-12-13 at 4cf05e7; no Lean file has changed since. The paper
+    audits read different revisions: an AI referee the first draft, an AI
+    mathematics check the merged revision, and two independent AI reader tests
+    the round-two revision, whose text the final paper keeps. reviews/README.md
+    names the revision and scope of each. No human review.
 
 alignment:
   namespace: "NLA.SP01"
