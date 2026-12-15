@@ -1,0 +1,11 @@
+{
+  "lean_files": 47,
+  "holes": {
+    "lean/Challenge.lean": 2
+  },
+  "errors": [],
+  "selected_matrix_statements_unchanged": true,
+  "existing_matrix_proofs_unchanged": true,
+  "inline_operator_definitions_identical": true,
+  "license_preserved": true
+}

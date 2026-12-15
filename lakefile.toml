@@ -4,7 +4,7 @@ fixedToolchain = true
 keywords = ["math"]
 # Every Lean source file lives under lean/; module names do not include the folder.
 srcDir = "lean"
-defaultTargets = ["Proof", "Challenge", "Solution"]
+defaultTargets = ["Proof", "Challenge", "Solution", "Spectral"]
 
 [leanOptions]
 weak.linter.mathlibStandardSet = true
@@ -28,3 +28,7 @@ name = "Challenge"
 # The same statement, proved from the library.
 [[lean_lib]]
 name = "Solution"
+
+# Reusable unbounded spectral theorem and Stone theorem (Apache-2.0).
+[[lean_lib]]
+name = "Spectral"

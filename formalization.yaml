@@ -46,6 +46,17 @@ sources:
     note: >-
       The catalog entry supplies the statement. Its operator formulation is
       formalized here for Hermitian matrices.
+  - title: "The unbounded spectral theorem and Stone theorem"
+    authors:
+      - "Ezzeri Esa"
+    type: "other"
+    id: "https://github.com/savarin/lean-spectral-theory/tree/d19e279f0ab244657f02ce678e8d67fa69e2f407"
+    location: "Port in lean/Spectral.lean and lean/Spectral/, with the Apache-2.0 license retained"
+    relationship: "other"
+    note: >-
+      Ported from Lean 4.33.0 to this repository's Lean 4.37.0-rc1 and Mathlib pin.
+      Reusable supporting theory for an operator extension in progress; this does not
+      advertise the full operator half-gap theorem as proved. Evidence: notes/verification.md.
   - title: "On a subspace perturbation problem"
     authors:
       - "Vadim Kostrykin"
@@ -71,9 +82,11 @@ sources:
 
 status:
   scope: >-
-    Hermitian matrices of every size. The operator case, including unbounded
-    A, is proved in the paper but not formalized: Mathlib has no spectral
-    measures for unbounded self-adjoint operators.
+    The two selected main results cover Hermitian matrices of every size.
+    The full operator half-gap theorem remains open in Lean. The repository now also
+    contains a ported unbounded spectral theorem and operator support lemmas, including
+    a strict bound conditional on cross-separated complementary spectral components.
+    See BLUEPRINT.md and notes/operator-obligations.md for the missing localization step.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -100,6 +113,14 @@ automation:
       prompting_notes: >-
         The agents were given the catalog problem, the reviewed proof sources and this
         repository's conventions.
+    - method: "agent"
+      models: ["GPT-6 (Codex)"]
+      framework: "Codex"
+      tool_setup: >-
+        Ported the supplied spectral/Stone library and formalized operator foundations,
+        checked locally with Lean and NanoDa. See notes/verification.md for exact scope.
+      prompting_notes: >-
+        Follow the supplied operator brief, the paper's seven operator steps and local-only limits.
   notes: >-
     GPT 6.3 Astra constructs the proof. Claude Opus 5.5 formalizes it in Lean. The author directs the research, verification and exposition. The proof has not been examined in depth by human experts; the novelty of its ideas has not been established.
 
@@ -120,7 +141,9 @@ review:
   notes: >-
     Both statements passed the full boundary and axiom check on 2026-12-13 at
     4cf05e7, and the negative control rejected a weakened threshold statement; no
-    Lean file has changed since. The paper audits covered three revisions: an AI
+    existing matrix proof file or selected matrix statement has changed since. New operator
+    foundations passed the local Lean and NanoDa checks in notes/verification.md; their
+    independent statement review is pending. The paper audits covered three revisions: an AI
     referee read the first draft; the agent that assembled the merged revision
     checked its mathematics and ran its first reader test; two independent AI
     reader tests read the round-two revision, whose text the final paper keeps.

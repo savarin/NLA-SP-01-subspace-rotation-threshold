@@ -15,3 +15,6 @@ paper/*.toc
 # scratch files from scripts/check_boundary.py
 _palomar_axioms_*.lean
 __pycache__/
+
+# local helper transcripts and receipts: kept on the machine that ran them, not published
+notes/builds/

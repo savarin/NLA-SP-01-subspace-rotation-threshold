@@ -13,9 +13,17 @@ public import Proof.Score
 public import Proof.BlindSpot
 public import Proof.Main
 public import Proof.Sharpness
+public import Proof.OperatorPerturbation
+public import Proof.OperatorVelocity
+public import Proof.OperatorGeometry
+public import Proof.OperatorResolvent
+public import Proof.OperatorBlindSpot
+public import Proof.OperatorMain
+public import Proof.OperatorSupport
+public import Proof.OperatorInverse
 
 /-!
 # Proof library
 
-The root module imports the matrix proof and the boundary example.
+The root module imports the matrix proof, the boundary example, and the operator foundations.
 -/
