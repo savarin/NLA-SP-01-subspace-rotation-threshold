@@ -12,6 +12,8 @@ public import Spectral.PVM.Unbounded
 public import Spectral.PVM.Convergence
 public import Spectral.PVM.PhaseApprox
 public import Spectral.PVM.Localization
+public import Spectral.PVM.Projections
+public import Spectral.PVM.Eigenvector
 public import Spectral.Spectral.Existence
 public import Spectral.Spectral.Uniqueness
 public import Spectral.Spectral.Intrinsic

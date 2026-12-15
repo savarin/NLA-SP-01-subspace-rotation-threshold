@@ -1,7 +1,7 @@
 # Finite spectral approximation: implementation gate
 
 This is an implementation of paper Section 3, Step 6, using the supplied proof route.
-No external agent or reviewer was contacted; independent statement review remains pending.
+No external agent was contacted. Claude later reviewed the statement (user relay, block 2).
 
 0. Prior work: paper Section 3, Step 6; supplied `PVM.ofReal_norm_sq_integral` and
    `PVM.scalarMeasure_proj`; Mathlib `MeasureTheory/Function/SimpleFuncDense.lean`.
@@ -16,8 +16,7 @@ No external agent or reviewer was contacted; independent statement review remain
    finite phase approximations, cancellation of their finite sums, and dominated convergence.
 4. Decision: keep the finite-representative route. A uniform interval-mesh rate is unnecessary:
    finite nearest-point partitions give pointwise convergence and a common norm bound of one.
-   The next concrete task is the reciprocal resolvent and the perturbed spectral components,
-   not a broader abstraction. See `operator-obligations.md`.
+   The reciprocal resolvent and perturbed components are now checked; see `operator-obligations.md`.
 
 Names and evidence: `PVM.tendsto_phaseApprox`,
 `Proof.Operator.integral_kernel_inner_phaseGroups_eq_zero`; final audit roots and replay in

@@ -23,17 +23,19 @@ Compatibility changes:
 Both `spectral_theorem_intrinsic` and `stone_theorem_intrinsic` retain their upstream statements.
 `Spectral.BoundaryCheck` elaborates the supplied surface signatures.
 `Spectral.AxiomCheck` also audits the intrinsic/coordinate-integral equivalence.
-Status: Lean-kernel and NanoDa replay checked; no independent statement review commissioned in this block.
-Exact final evidence and resource limits are in `verification.md`.
+Status: Lean-kernel and NanoDa replay checked. Claude reviewed the operator boundary in block 2
+(user relay); the port capstone surface signatures are checked by `Spectral.BoundaryCheck`.
+Current evidence and limits: `verification-2.md`; block 1 records in `verification.md` are historical.
 
 Reusable extensions with Lean proofs on the same pins:
 
 - `PVM/Convergence.lean`: simple/constant integrals, scalar multiplication, AE congruence, bounded convergence.
 - `PVM/PhaseApprox.lean`: finite representatives in a chosen Borel set, norm bound one, strong convergence.
 - `PVM/Localization.lean`: bounded spectral support gives the actual coordinate domain and shifted norm bound.
+- `PVM/Projections.lean`, `Eigenvector.lean`: scalar-a.e. set congruence and eigenvector spectral support.
 - `Stone/Calculus.lean`: generator-domain invariance, strong joint continuity, relative derivative on the domain.
 - `Stone/Relative.lean`: bounded velocity, strong integral and derivative on every vector by density.
 - `Stone/Representation.lean`: intrinsic representations generate the same canonical unitary group.
 
 All extensions are generic Hilbert-space results. SP-01-specific arguments live under `lean/Proof/Operator*`.
-Source hashes and the upstream-to-port correspondence are recorded in `source-hashes.json`.
+Source hashes and the upstream-to-port correspondence are recorded in `source-hashes-2.json` (block 1: `source-hashes.json`).

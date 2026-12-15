@@ -2,14 +2,15 @@
 version: "v0.4"
 
 project:
-  name: "The half-gap threshold for spectral-subspace rotation, for Hermitian matrices"
+  name: "The half-gap threshold for spectral-subspace rotation"
   description: >-
-    Let A be a Hermitian matrix whose eigenvalues split into two nonempty groups at distance at least
-    d > 0, and let V be Hermitian with operator norm ‖V‖ < d/2. Then the spectral subspace of each group
-    turns by less than a right angle: the spectral projections P of A for the group and Q of A + V for
-    the eigenvalues closer than d/2 to it satisfy ‖P − Q‖ < 1. The constant 1/2 is sharp: for A = diag(0, d) and V = diag(d/2, −d/2), both
-    eigenvalues meet at the midpoint d/2 and ‖P − Q‖ = 1. This answers, for matrices of every size, a
-    question of Kostrykin, Makarov and Motovilov; the best earlier constant was 0.4548.
+    Let A be a self-adjoint operator, possibly unbounded, on any complex Hilbert space,
+    whose real spectrum splits into nonempty closed sets at pairwise distance at least d > 0.
+    For a bounded self-adjoint V with norm below d/2, the spectral projections of A for
+    either component and A + V for its open d/2 neighborhood differ by norm strictly below one.
+    Both spectral measures exist, and the inequality holds for every representing pair.
+    The constant 1/2 is sharp: the existing two-dimensional diagonal midpoint example gives
+    projection distance one at perturbation norm d/2. The original matrix results are retained.
   authors:
     - "Ezzeri Esa"
   responsible_maintainers:
@@ -31,8 +32,8 @@ sources:
     author_endorsement: "participated"
     note: >-
       The paper proves the half-gap threshold for all self-adjoint operators, including
-      unbounded ones, and shows that 1/2 cannot be increased. The Lean proof formalizes both
-      statements for Hermitian matrices.
+      unbounded ones, and shows that 1/2 cannot be increased. The Lean proof now formalizes
+      both the original matrix statements and the full operator threshold with operator sharpness.
       GPT 6.3 Astra constructs the proof. Claude Opus 5.5 formalizes it in Lean. The author
       directs the research, verification and exposition. The proof has not been examined in
       depth by human experts; the novelty of its ideas has not been established.
@@ -44,8 +45,8 @@ sources:
     location: "Problem statement"
     relationship: "other"
     note: >-
-      The catalog entry supplies the statement. Its operator formulation is
-      formalized here for Hermitian matrices.
+      The catalog entry supplies the statement. The operator formalization covers any
+      complex Hilbert space and any positive lower gap bound, with a universal spectral-measure conclusion.
   - title: "The unbounded spectral theorem and Stone theorem"
     authors:
       - "Ezzeri Esa"
@@ -55,8 +56,8 @@ sources:
     relationship: "other"
     note: >-
       Ported from Lean 4.33.0 to this repository's Lean 4.37.0-rc1 and Mathlib pin.
-      Reusable supporting theory for an operator extension in progress; this does not
-      advertise the full operator half-gap theorem as proved. Evidence: notes/verification.md.
+      Reusable foundation for the completed operator proof. The supplied library has no
+      SP-01 assumptions. Current local evidence: notes/verification-2.md.
   - title: "On a subspace perturbation problem"
     authors:
       - "Vadim Kostrykin"
@@ -68,7 +69,7 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Poses the question this formalization answers in finite dimensions.
+      Poses the operator question addressed by the full formalization and its matrix instance.
   - title: "On an estimate in the subspace perturbation problem"
     authors:
       - "Albrecht Seelmann"
@@ -82,11 +83,10 @@ sources:
 
 status:
   scope: >-
-    The two selected main results cover Hermitian matrices of every size.
-    The full operator half-gap theorem remains open in Lean. The repository now also
-    contains a ported unbounded spectral theorem and operator support lemmas, including
-    a strict bound conditional on cross-separated complementary spectral components.
-    See BLUEPRINT.md and notes/operator-obligations.md for the missing localization step.
+    The full operator threshold on every complex Hilbert space, including unbounded self-adjoint A,
+    and sharpness at norm d/2, with existence and universal quantification over representing PVMs.
+    The two original Hermitian-matrix results are retained unchanged. Local Lean, NanoDa and
+    Comparator records are in notes/verification-2.md. Linux Palomar preflight remains pending.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -97,6 +97,16 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "NLA.SP01.half_gap_threshold_sharp"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "NLA.SP01.operator_half_gap_threshold"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "NLA.SP01.operator_half_gap_threshold_sharp"
       file: "lean/Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -117,21 +127,24 @@ automation:
       models: ["GPT-6 (Codex)"]
       framework: "Codex"
       tool_setup: >-
-        Ported the supplied spectral/Stone library and formalized operator foundations,
-        checked locally with Lean and NanoDa. See notes/verification.md for exact scope.
+        Ported the supplied spectral/Stone library, completed the operator proof and bridged
+        the original matrix sharpness example to operators. Local Lean, NanoDa and Comparator
+        checks, including operator negative controls, are in notes/verification-2.md.
       prompting_notes: >-
         Follow the supplied operator brief, the paper's seven operator steps and local-only limits.
   notes: >-
-    GPT 6.3 Astra constructs the proof. Claude Opus 5.5 formalizes it in Lean. The author directs the research, verification and exposition. The proof has not been examined in depth by human experts; the novelty of its ideas has not been established.
+    GPT 6.3 Astra constructs the paper proof. Claude Opus 5.5 formalizes the original matrix
+    results. Codex (GPT-6) ports the spectral/Stone library and formalizes the operator result
+    and sharpness. The author directs the research, verification and exposition. The proof
+    has not been examined in depth by human experts; the novelty of its ideas has not been established.
 
 fidelity:
   divergences: >-
-    Three. (1) Hermitian matrices instead of self-adjoint operators on a
-    separable Hilbert space. (2) d is any positive lower bound on the
-    distances between the two eigenvalue sets, which includes the catalog's
-    d = dist(sigma, Sigma). (3) O_r(S) is the set of reals within distance
-    less than r of some point of S, which equals dist(x, S) < r for the finite
-    sets that occur here.
+    Two generalizations for the operator target: no separability premise on the Hilbert space,
+    and d may be any positive lower bound on the pairwise spectral-component distances.
+    The conclusion supplies representing measures and applies to every representing pair.
+    The matrix theorems remain separately selected special cases. The open neighborhood
+    definition is existential distance strictly below the radius, exactly the catalog window.
 
 review:
   status: "agent-reviewed"
@@ -139,11 +152,15 @@ review:
     - "GPT 6.3 Astra"
     - "Claude Opus 5.5"
   notes: >-
-    Both statements passed the full boundary and axiom check on 2026-12-13 at
+    The two original matrix statements passed the boundary and axiom check on 2026-12-13 at
     4cf05e7, and the negative control rejected a weakened threshold statement; no
     existing matrix proof file or selected matrix statement has changed since. New operator
-    foundations passed the local Lean and NanoDa checks in notes/verification.md; their
-    independent statement review is pending. The paper audits covered three revisions: an AI
+    results and their dependencies passed the local checks in notes/verification-2.md.
+    Claude reviewed the operator statement (relayed by the user on 2026-12-14), confirming
+    the resolvent spectrum, PVM, representation, sum, window and stronger quantifier scope.
+    The user requested existence plus the bound for every representing pair, implemented here.
+    Operator sharpness follows the checked matrix example through a spectrum/projection/norm bridge.
+    The paper audits covered three revisions: an AI
     referee read the first draft; the agent that assembled the merged revision
     checked its mathematics and ran its first reader test; two independent AI
     reader tests read the round-two revision, whose text the final paper keeps.
@@ -165,3 +182,17 @@ alignment:
       note: >-
         At norm d/2 both perturbed eigenvalues land on the boundary of the open
         window, so the new projection is zero and the distance is 1.
+    - source: "OpenProblemsInNLA SP-01, full self-adjoint operator problem"
+      lean: "NLA.SP01.operator_half_gap_threshold"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Possibly unbounded A on any complex Hilbert space; any positive lower gap bound.
+        Both measures exist and the strict bound holds for every representing pair.
+    - source: "SP-01, optimality of the universal constant 1/2"
+      lean: "NLA.SP01.operator_half_gap_threshold_sharp"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The original matrix example is transported to total partial operators on complex
+        Euclidean two-space, preserving every Borel spectral projection and operator norm.

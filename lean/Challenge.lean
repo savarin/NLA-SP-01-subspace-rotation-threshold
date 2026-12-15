@@ -16,7 +16,8 @@ public import Mathlib.MeasureTheory.Function.L2Space
 /-!
 # The half-gap threshold for spectral-subspace rotation (Challenge)
 
-OpenProblemsInNLA, SP-01, in its finite-dimensional setting. Let `A` be a Hermitian matrix whose
+OpenProblemsInNLA, SP-01, for Hermitian matrices and possibly unbounded self-adjoint operators.
+Let `A` be a Hermitian matrix whose
 eigenvalues split into two nonempty sets `σ` and `τ` at distance at least `d > 0`, and let `V` be
 Hermitian with operator norm below half of `d`. Let `P` project onto the eigenvectors of `A` with
 eigenvalues in `σ`, and `Q` onto the eigenvectors of `A + V` with eigenvalues closer than half of
@@ -24,7 +25,7 @@ eigenvalues in `σ`, and `Q` onto the eigenvectors of `A + V` with eigenvalues c
 
 Norms are operator norms (`Matrix.Norms.L2Operator`). This is the only Lean file a reader has to
 trust. It imports only Mathlib, defines inline every term it uses, and leaves one proof hole
-for each of the two theorems listed in `comparator.json`.
+for each of the four theorems listed in `comparator.json`.
 -/
 
 @[expose] public section
@@ -121,17 +122,38 @@ def OperatorPVM.Represents (E_pvm : OperatorPVM E) (A : E →ₗ.[ℂ] E) : Prop
       @inner ℂ E _ (x : E) (A x) =
         ∫ t, (t : ℂ) ∂(scalarMeasure (x : E)))
 
-/-- The full operator target, recorded without an admitted theorem.
-Representing measures are produced in the conclusion, so this statement cannot be
-vacuously true merely because a spectral measure has not been constructed. -/
+/-- The full operator target: both measures exist, and every representing pair satisfies
+the bound. Existence in the conclusion prevents vacuity. Borel uniqueness makes the
+projection inequality independent of any choices of representation. -/
 def operatorHalfGapStatement : Prop :=
   ∀ (A : E →ₗ.[ℂ] E) (V : E →L[ℂ] E), IsSelfAdjoint A → IsSelfAdjoint V →
     ∀ (σ τ : Set ℝ), σ.Nonempty → τ.Nonempty → IsClosed σ → IsClosed τ →
       operatorSpectrum A = σ ∪ τ → ∀ d : ℝ, 0 < d →
         (∀ s ∈ σ, ∀ t ∈ τ, d ≤ |s - t|) → ‖V‖ < d / 2 →
-          ∃ EA EB : OperatorPVM E, EA.Represents A ∧
-            EB.Represents (boundedPerturbation A V) ∧
-            ‖EA.proj σ - EB.proj (openNeighborhood σ (d / 2))‖ < 1
+          (∃ EA EB : OperatorPVM E, EA.Represents A ∧
+            EB.Represents (boundedPerturbation A V)) ∧
+          (∀ EA EB : OperatorPVM E, EA.Represents A →
+            EB.Represents (boundedPerturbation A V) →
+            ‖EA.proj σ - EB.proj (openNeighborhood σ (d / 2))‖ < 1)
+
+/-- **SP-01 for possibly unbounded self-adjoint operators.** Both spectral measures exist,
+and every pair representing `A` and `A+V` satisfies the strict half-gap projection bound. -/
+theorem operator_half_gap_threshold : operatorHalfGapStatement (E := E) := by
+  sorry
+
+/-- **Operator sharpness.** At norm `d/2`, the two-dimensional matrix example is an
+operator example with projection distance one for every representing pair of spectral measures. -/
+theorem operator_half_gap_threshold_sharp (d : ℝ) (hd : 0 < d) :
+    ∃ (A : EuclideanSpace ℂ (Fin 2) →ₗ.[ℂ] EuclideanSpace ℂ (Fin 2))
+      (V : EuclideanSpace ℂ (Fin 2) →L[ℂ] EuclideanSpace ℂ (Fin 2)) (σ τ : Set ℝ),
+      IsSelfAdjoint A ∧ IsSelfAdjoint V ∧ σ.Nonempty ∧ τ.Nonempty ∧ IsClosed σ ∧ IsClosed τ ∧
+      operatorSpectrum A = σ ∪ τ ∧ (∀ s ∈ σ, ∀ t ∈ τ, d ≤ |s - t|) ∧ ‖V‖ = d / 2 ∧
+      (∃ EA EB : OperatorPVM (EuclideanSpace ℂ (Fin 2)),
+        EA.Represents A ∧ EB.Represents (boundedPerturbation A V)) ∧
+      (∀ EA EB : OperatorPVM (EuclideanSpace ℂ (Fin 2)), EA.Represents A →
+        EB.Represents (boundedPerturbation A V) →
+        ‖EA.proj σ - EB.proj (openNeighborhood σ (d / 2))‖ = 1) := by
+  sorry
 
 end Operators
 

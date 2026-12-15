@@ -8,7 +8,7 @@ module
 public import Solution
 public import Spectral
 
-/-! # Axiom audit for the operator foundations; the full half-gap theorem remains open -/
+/-! # Axiom audit for the operator foundations; including the full half-gap theorem and sharpness -/
 
 #print axioms spectral_theorem_intrinsic
 #print axioms stone_theorem_intrinsic
@@ -26,3 +26,9 @@ public import Spectral
 #print axioms PVM.represents_iff_unboundedIntegral_eq
 #print axioms Proof.Operator.exists_resolvent_of_spectrum_separation
 #print axioms Proof.Operator.perturbed_spectrum_approximation
+
+#print axioms NLA.SP01.operator_half_gap_threshold
+#print axioms NLA.SP01.operator_half_gap_threshold_sharp
+#print axioms Proof.Operator.operatorSpectrum_fullOperator
+#print axioms Proof.Operator.matrixOperator_proj_eq
+#print axioms PVM.Represents.proj_apply_of_eigenvalue

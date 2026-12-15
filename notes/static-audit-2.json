@@ -1,0 +1,15 @@
+{
+  "lean_files": 52,
+  "changed_markdown_pages": 17,
+  "holes": {
+    "lean/Challenge.lean": 4
+  },
+  "errors": [],
+  "selected_matrix_statements_unchanged": true,
+  "existing_matrix_proofs_unchanged": true,
+  "selected_boundary_statements_identical": true,
+  "inline_operator_definitions_identical": true,
+  "existence_and_universal_conclusion": true,
+  "license_preserved": true,
+  "frozen_main": "b62de3b8623f2ef63ea1cba891cd0c7c9b134033"
+}

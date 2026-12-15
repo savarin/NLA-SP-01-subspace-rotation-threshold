@@ -3,9 +3,15 @@
   "solution_module": "Solution",
   "theorem_names": [
     "NLA.SP01.half_gap_threshold",
-    "NLA.SP01.half_gap_threshold_sharp"
+    "NLA.SP01.half_gap_threshold_sharp",
+    "NLA.SP01.operator_half_gap_threshold",
+    "NLA.SP01.operator_half_gap_threshold_sharp"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
   "enable_nanoda": false
 }

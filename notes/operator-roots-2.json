@@ -1,0 +1,35 @@
+{
+  "modules": [
+    "Spectral",
+    "Solution"
+  ],
+  "roots": [
+    "spectral_theorem_intrinsic",
+    "stone_theorem_intrinsic",
+    "NLA.SP01.half_gap_threshold",
+    "NLA.SP01.half_gap_threshold_sharp",
+    "NLA.SP01.operator_spectral_representations",
+    "NLA.SP01.OperatorPVM.proj_eq_of_represents",
+    "Proof.Operator.half_gap_of_spectral_components",
+    "Proof.Operator.resolvent_right_identity_of_left",
+    "Proof.Operator.not_mem_spectrum_of_left_resolvent",
+    "Proof.Operator.not_mem_spectrum_boundedPerturbation_of_resolvent",
+    "Proof.Operator.ae_mem_operatorSpectrum",
+    "PVM.integral_const_mul",
+    "PVM.integral_apply_congr_ae",
+    "PVM.represents_iff_unboundedIntegral_eq",
+    "Proof.Operator.exists_resolvent_of_spectrum_separation",
+    "Proof.Operator.perturbed_spectrum_approximation",
+    "NLA.SP01.operator_half_gap_threshold",
+    "NLA.SP01.operator_half_gap_threshold_sharp",
+    "Proof.Operator.operatorSpectrum_fullOperator",
+    "Proof.Operator.matrixOperator_proj_eq",
+    "PVM.Represents.proj_apply_of_eigenvalue"
+  ],
+  "export_file": ".lake/operator-block2.export",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

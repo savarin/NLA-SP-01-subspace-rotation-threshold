@@ -30,5 +30,6 @@ Check only through the resource guard (`BUILD_GUARD`, see `scripts/operator_buil
 Generic extensions on the same pins:
 
 - `PVM/Convergence.lean`, `PhaseApprox.lean`, `Localization.lean`: bounded convergence and spectral support.
+- `PVM/Projections.lean`, `Eigenvector.lean`: scalar-a.e. set congruence and eigenvector support.
 - `Stone/Calculus.lean`, `Relative.lean`, `Representation.lean`: orbit calculus and representation independence.
 - `AxiomCheck.lean`: capstone axiom report; downstream operator audit roots are in `notes/operator-roots.json`.

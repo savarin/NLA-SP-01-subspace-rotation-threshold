@@ -21,9 +21,12 @@ public import Proof.OperatorBlindSpot
 public import Proof.OperatorMain
 public import Proof.OperatorSupport
 public import Proof.OperatorInverse
+public import Proof.OperatorWindow
+public import Proof.OperatorBounded
+public import Proof.OperatorMatrix
 
 /-!
 # Proof library
 
-The root module imports the matrix proof, the boundary example, and the operator foundations.
+The root module imports the matrix proof and the full operator theorem with sharpness.
 -/

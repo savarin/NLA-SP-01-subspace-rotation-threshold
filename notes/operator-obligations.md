@@ -1,34 +1,29 @@
-# Next block: identify the perturbed projection window
+# Block 2 completion and remaining verification
 
-The full `NLA.SP01.operatorHalfGapStatement` is open. Do not promote the catalog status.
-Start with `BLUEPRINT.md`, `operator-statement.md`, then the checked conditional assembly
-`Proof.Operator.half_gap_of_spectral_components` in `lean/Proof/OperatorMain.lean`.
+The full operator threshold and operator sharpness now have Lean proofs in `lean/Solution.lean`:
+`NLA.SP01.operator_half_gap_threshold` and `NLA.SP01.operator_half_gap_threshold_sharp`.
+Both are selected by Comparator alongside the unchanged matrix targets.
 
-Completed in block 1: quantitative spectral resolvents, both inverse identities, Neumann stability,
-scalar-measure support and `Proof.Operator.perturbed_spectrum_approximation` in `OperatorInverse.lean`.
-The last theorem gives an original spectral point within every radius `δ>‖V‖` of a perturbed one.
+The threshold conclusion now asserts existence of both PVMs and the bound for **every** representing pair.
+Claude's statement review, relayed by the user, confirms the boundary definitions and its generality.
+The user explicitly requested and approved this stronger conclusion. See `operator-statement.md`.
 
-1. Given the closed nonempty split `σ∪τ`, turn that approximation into containment of the
-   perturbed real spectrum in the two closed `‖V‖` neighborhoods. On the real line, closed
-   nonempty sets have nearest points; alternatively use the `infDist` characterization.
-   No compactness of the spectrum, discrete spectrum or eigenbasis premise may be added.
-2. Use `Proof.Operator.ae_mem_operatorSpectrum` for the original and perturbed PVMs to prove
-   that the original two spectral projections and the two perturbed neighborhood projections
-   each sum to identity. The original gap and `‖V‖<d/2` make both unions disjoint.
-3. Prove the two cross gaps are at least `a=d-‖V‖>‖V‖`. Identify the perturbed `σ`-neighborhood
-   projection with the open `d/2` window. Equality is only needed almost everywhere for every
-   scalar measure. `PVM.integral_apply_congr_ae`, `PVM.integral_simpleFunc`, and
-   `PVM.simpleIntegral_piecewise_const` give projection equality from indicator equality.
-4. Invoke `half_gap_of_spectral_components`. Transport the library measures to the inline
-   boundary `OperatorPVM` using the checked conversions in `Solution.lean`. Produce both
-   measures in the conclusion. Add an operator theorem to Challenge/Solution and Comparator
-   only after its proof is complete; every missing component premise must be discharged.
-5. Record the matrix-to-operator sharpness bridge if the final operator boundary advertises
-   the optimal constant. Existing matrix sharpness is intact and selected by Comparator.
-6. Obtain independent statement review and the complete Linux Palomar preflight when authorized.
-   This local block does not constitute either of those checks.
+Completed former obligations:
 
-Build only through `scripts/operator_build.py <new-label> <command...>` from the working copy;
-it calls the resource guard named by `BUILD_GUARD`, captures task-local output and records resources. Do not
-run Lean/Lake directly. Source changes after an export require another export and replay.
-At block end commit on `operator-case`, write the next parent `progress-<n>.md`, and stop.
+1. `Proof.Operator.perturbed_spectrum_subset_neighborhoods`: closed `‖V‖` neighborhoods of the two components.
+2. `PVM.proj_eq_one_of_ae_mem` and scalar support: both pairs of component projections sum to identity.
+3. `cross_gap_closedNeighborhood`: cross gaps at least `d-‖V‖>‖V‖`.
+4. `mem_openNeighborhood_iff_on_neighborhoods`: open half-gap window equals the chosen closed
+   neighborhood on perturbed spectral support. Scalar-a.e. projection congruence gives operator equality.
+5. `Proof.Operator.half_gap_threshold`: discharges every premise of the conditional score assembly.
+6. `operatorSpectrum_fullOperator`, `matrixOperator_proj_eq`: the matrix/operator bridge preserves
+   resolvent spectrum, Borel projections and norm; the existing matrix example gives operator sharpness.
+
+No mathematical component premise remains open for the selected operator results.
+Current verification and its limits are in `verification-2.md`; block 1's `verification.md` is historical.
+Linux Palomar preflight, the protected full run and catalog promotion remain separate, unperformed steps.
+Nothing may be pushed, published, submitted or sent outside without the user's authorization.
+
+Build only through `scripts/operator_build.py <new-label> <command...>` from the working copy.
+It invokes the resource guard named by `BUILD_GUARD`, captures task-local output and records resources.
+After any source change, rebuild, export the updated dependency closure, and replay NanoDa again.

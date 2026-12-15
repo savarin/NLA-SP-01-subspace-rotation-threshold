@@ -3,7 +3,8 @@
 - `spectral-port.md`: upstream provenance, compatibility changes and verification scope.
 - `operator-statement.md`: catalog-to-Lean definition and quantifier comparison, before operator proofs.
 - `operator-proof-map.md`, `operator-obligations.md`, `operator-route.md`: checked pieces and the next task.
-- `verification.md`, `operator-roots.json`, `source-hashes.json`: evidence and exact source identities.
+- `verification-2.md`, `operator-roots-2.json`, `source-hashes-2.json`: current evidence and source identities.
+- `verification.md`, `operator-roots.json`, `source-hashes.json`: historical block 1 records.
 - `builds/`: numbered check transcripts (`.txt`) and timing receipts (`.json`), kept locally and
   not published (see `.gitignore`).
   Commands run through the required four-thread, 8 GiB, two-hour helper.
