@@ -26,7 +26,7 @@ cleanly into every result repository.
     ├─ CHECKS            scripts/             check_boundary.py · negative_control.sh · run_comparator.sh
     │                                         build.py (a capped build) · checks/ (numerical evidence)
     │                    .github/workflows/   build on every push; Palomar's own check, started by hand
-    │                    reviews/             independent audits of the paper
+    │                    reviews/             audits of the paper
     │
     └─ PLUMBING          lakefile.toml · lean-toolchain · lake-manifest.json · .gitignore · LICENSE
                          (pinned Lean and Mathlib versions, so a build today matches a build next year)
@@ -102,6 +102,9 @@ checkout whose packages have no git history makes Lake try to fetch Mathlib agai
 sandboxes the build with bubblewrap, which exists only on Linux; on a trusted checkout elsewhere, run
 `LOCAL=1 bash scripts/negative_control.sh`.
 
+A sibling result repository on the same pins already has the packages as clones. Copy them with
+`cp -c -R ../<sibling>/.lake/packages .lake/` (on macOS this uses no extra disk); nothing is rebuilt.
+
 ## Writing the Lean proof
 
 - Shared definitions go in `lean/Proof/Defs.lean`. Facts that are not paper lemmas get files of their
@@ -114,6 +117,23 @@ sandboxes the build with bubblewrap, which exists only on Linux; on a trusted ch
   becoming d), not a triviality.
 - Put numerical sanity checks in `scripts/checks/`. They are evidence, not proof, and the paper says so
   wherever it cites one.
+- Palomar's rules for every `.lean` file: it declares `module` after its header comment, as the
+  template's files do, and has at most 10,000 lines. Its second checker, NanoDa, fails on one-line
+  alias theorems (`theorem foo := bar` at a new instance) and on heavy definitional unfolding; prove
+  such steps directly.
+
+## Submitting to Palomar
+
+Registration publishes the commit and freezes it for good, so the records must be right first.
+
+1. Have a reader with no context read the records as Palomar's reviewer would: every count, hash,
+   commit and file name against the files; every claim against its evidence; no folder, agent or
+   project name a public reader cannot see.
+2. Make the repository public and run Palomar's preflight (the workflow started by hand); a private
+   repository's runner is too small for it.
+3. Submit the commit. Fix every finding of the review, warnings included, in a new commit and
+   resubmit. Changes you find yourself that are only minor wording or consistency are not worth
+   another round.
 
 ## Taking template updates
 
