@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = "ce9f284de05df8897c485e30bf05ec4214886fde"
+BASE = "3013a78cb65cac35a9b0e3b86ec3c0040dba5e4b"
 MAIN = "b62de3b8623f2ef63ea1cba891cd0c7c9b134033"
 SCOPE = [
     ("The Lean proof covers Hermitian matrices, the finite-dimensional setting of the question.",

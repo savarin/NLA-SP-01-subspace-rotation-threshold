@@ -214,7 +214,7 @@
     "proof_holes": 0,
     "deliberate_challenge_holes": 2
   },
-  "block_base_revision": "03e8f4e211be87772783e5539bce6b9ca3589ab1",
+  "block_base_revision": "a75b4ae79a45322a356e8e71849537ed96dfbfb2",
   "evidence_files": {
     "notes/static-audit-2.json": "3d0573b29cb05cc98daf6142b50595a15568ce3c3724b98b188830cfc1792863",
     "notes/verification-2.md": "46b4892bac6490882986c13065d2d06e0ad6025ca72b8d031dada5c4532bf2a0",

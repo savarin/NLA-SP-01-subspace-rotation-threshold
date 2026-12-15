@@ -219,7 +219,7 @@
     "proof_holes": 0,
     "deliberate_challenge_holes": 2
   },
-  "block_base_revision": "ce9f284de05df8897c485e30bf05ec4214886fde",
+  "block_base_revision": "3013a78cb65cac35a9b0e3b86ec3c0040dba5e4b",
   "evidence_files": {
     "notes/builds/b3-boundary-check.command.txt": "858d829eac24b9f60aaf840fb864dfb8482396b5db854d243945774e3d179033",
     "notes/builds/b3-boundary-check.helper.txt": "d6a37584730ae91065057228e9763e2e47f0a8e05eb4a0ded161036ee38b3f6d",

@@ -3,7 +3,7 @@
 Informal AI audits of the written proof in `paper/`; no human expert review is claimed.
 Each audit names its verdict, source revision/hash, reviewer, checks and exclusions.
 
-The paper before block 3 (`ce9f284`) had 774 lines and 12 pages, SHA-256
+The paper before block 3 (`3013a78`) had 774 lines and 12 pages, SHA-256
 `c294f12a7a560a75e05c810295365da2c9e903c1d974c0417db579ab8d3adbf3`.
 
 | Audit | Revision read | Scope | Verdict |
@@ -30,7 +30,7 @@ Audited snapshots are preserved byte for byte in [revisions/](revisions/):
 3. AI disclosure (2026-12-15): "Claude Opus 5.5 and GPT 6.1 Sol formalize it in Lean", naming both agents.
 
 No mathematics or other proof text changed: after removing those scope statements, the disclosure edit,
-comments and Lean annotations, the source matches `ce9f284`. Check: `notes/paper-audit-3.json` (items 1-2).
+comments and Lean annotations, the source matches `3013a78`. Check: `notes/paper-audit-3.json` (items 1-2).
 The current source has 789 lines; the rebuilt PDF has 12 pages. Current TeX SHA-256:
 `91dff8febffdb9f9443daafa5406a906a789103efe41512d062402258613b0ae`.
 All pages were rendered and visually checked; final LaTeX has no warnings. See `notes/verification-3.md`.

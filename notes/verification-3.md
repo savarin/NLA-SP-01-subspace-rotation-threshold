@@ -1,6 +1,6 @@
 # Block 3 verification — 2026-12-14 PST
 
-No Lean source or theorem statement changed from `ce9f284`. The same four Comparator targets remain:
+No Lean source or theorem statement changed from `3013a78`. The same four Comparator targets remain:
 `NLA.SP01.half_gap_threshold`, `half_gap_threshold_sharp`, `operator_half_gap_threshold`,
 and `operator_half_gap_threshold_sharp` (all in namespace `NLA.SP01`).
 
