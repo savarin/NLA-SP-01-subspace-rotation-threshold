@@ -34,9 +34,9 @@ sources:
       The paper proves the half-gap threshold for all self-adjoint operators, including
       unbounded ones, and shows that 1/2 cannot be increased. The Lean proof now formalizes
       both the original matrix statements and the full operator threshold with operator sharpness.
-      GPT 6.3 Astra constructs the proof. Claude Opus 5.5 formalizes it in Lean. The author
-      directs the research, verification and exposition. The proof has not been examined in
-      depth by human experts; the novelty of its ideas has not been established.
+      GPT 6.3 Astra constructs the proof. Claude Opus 5.5 and GPT 6.1 Sol formalize it in Lean.
+      The author directs the research, verification and exposition. The proof has not been
+      examined in depth by human experts; the novelty of its ideas has not been established.
   - title: "SP-01: The sharp generic threshold for spectral-subspace rotation"
     authors:
       - "Alex Townsend (catalog maintainer)"
@@ -124,7 +124,7 @@ automation:
         The agents were given the catalog problem, the reviewed proof sources and this
         repository's conventions.
     - method: "agent"
-      models: ["GPT-6 (Codex)"]
+      models: ["GPT 6.1 Sol"]
       framework: "Codex"
       tool_setup: >-
         Ported the supplied spectral/Stone library, completed the operator proof and bridged
@@ -133,10 +133,11 @@ automation:
       prompting_notes: >-
         Follow the supplied operator brief, the paper's seven operator steps and local-only limits.
   notes: >-
-    GPT 6.3 Astra constructs the paper proof. Claude Opus 5.5 formalizes the original matrix
-    results. Codex (GPT-6) ports the spectral/Stone library and formalizes the operator result
-    and sharpness. The author directs the research, verification and exposition. The proof
-    has not been examined in depth by human experts; the novelty of its ideas has not been established.
+    GPT 6.3 Astra constructs the proof. Claude Opus 5.5 and GPT 6.1 Sol formalize it in Lean.
+    The author directs the research, verification and exposition. The proof has not been examined
+    in depth by human experts; the novelty of its ideas has not been established. Claude Opus 5.5
+    formalized the original matrix results; GPT 6.1 Sol ported the spectral/Stone library and
+    formalized the operator result and its sharpness.
 
 fidelity:
   divergences: >-

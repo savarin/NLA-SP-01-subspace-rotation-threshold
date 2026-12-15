@@ -27,11 +27,12 @@ Audited snapshots are preserved byte for byte in [revisions/](revisions/):
 1. Updated the Lean scope in the introduction and the unbounded-section comment and summary:
    matrices and possibly unbounded self-adjoint operators, including sharpness and the universal PVM bound.
 2. Added `\lean{...}` file references to all seven unbounded-operator steps, matching `BLUEPRINT.md`.
+3. AI disclosure (2026-12-15): "Claude Opus 5.5 and GPT 6.1 Sol formalize it in Lean", naming both agents.
 
-No mathematics or other proof text changed: after removing those scope statements, comments and
-Lean annotations, the source matches `ce9f284`. Check: `notes/paper-audit-3.json`.
+No mathematics or other proof text changed: after removing those scope statements, the disclosure edit,
+comments and Lean annotations, the source matches `ce9f284`. Check: `notes/paper-audit-3.json` (items 1-2).
 The current source has 789 lines; the rebuilt PDF has 12 pages. Current TeX SHA-256:
-`678d51400931b18388e9ed2213f8442cedba59435ac5981d06b36dd078adc29f`.
+`91dff8febffdb9f9443daafa5406a906a789103efe41512d062402258613b0ae`.
 All pages were rendered and visually checked; final LaTeX has no warnings. See `notes/verification-3.md`.
 These record updates were not part of the earlier informal mathematical audits.
 

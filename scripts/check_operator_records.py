@@ -19,6 +19,10 @@ SCOPE = [
      "self-adjoint operators, constructs both spectral measures, and proves the bound for every representing pair.")]
 
 
+DISCLOSURE = ("Claude Opus~5.5 formalizes it in Lean.",
+              "Claude Opus~5.5 and GPT~6.1 Sol formalize it in Lean.")  # 12-15: both agents named
+
+
 def digest(path):
     path = Path(path)
     assert path.name != ".env"
@@ -30,7 +34,7 @@ def normalize_paper(text):
         text = text.replace(old, "[LEAN SCOPE]").replace(new, "[LEAN SCOPE]")
     text = re.sub(r"(?m)(?<!\\)%.*$", "", text)
     text = re.sub(r"\\lean\{[^}]+\}", "", text)
-    return " ".join(text.split())
+    return " ".join(text.split()).replace(DISCLOSURE[1], DISCLOSURE[0])
 
 
 def main():
