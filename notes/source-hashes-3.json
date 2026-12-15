@@ -1,0 +1,284 @@
+{
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "base_revision": "73e9a6dddfd524f1bb29ded848a7e492afb48bb3",
+  "frozen_main": "b62de3b8623f2ef63ea1cba891cd0c7c9b134033",
+  "lean_sources": {
+    "lean/Challenge.lean": "bbe65138576c39082126ed5e8975b85861d774b8f7708b1e013cbce4fb3e5d54",
+    "lean/Proof.lean": "5fd40d6e273feae80496c16f7b781d3bcc092f27527e397e4eb4d6fbf0044714",
+    "lean/Proof/BlindSpot.lean": "4d0abb31c0ae098201738270c5fa8b9cbf6b329b2319cc4a5edd91aa436c3af2",
+    "lean/Proof/Defs.lean": "806dbc817fb789ebd80e714c6203ddf7afefe80142a02bca194900812f9b150d",
+    "lean/Proof/Kernel.lean": "8f40cdd8d045f8ed9ca5a89fba1d4844d2f6b443f8a3e8ce43620705eeb33b8f",
+    "lean/Proof/Main.lean": "e6d2b26d872d82ed9441806b81c8fb5a0ddc618a962383997da9026d4ed2268a",
+    "lean/Proof/OperatorBlindSpot.lean": "875ca432db78048dd8f066d8bd7e908d5324dfc789e4a63844c2b5c51530f36c",
+    "lean/Proof/OperatorBounded.lean": "7c647ac0441fb747410415efe82c15e9f1a2322949de660977bf1b45a561b504",
+    "lean/Proof/OperatorChecks.lean": "6edfcb8ae7d3476edce195345ce531966662f72db742850ae3689746b7d06841",
+    "lean/Proof/OperatorDefs.lean": "7b2541d699f6424be7bb102fa19819cfb82e3e8dfe365b74d8f47baa12388dd7",
+    "lean/Proof/OperatorGeometry.lean": "614188cc8acff74c37b2be314dfcda2a2fe3cea1802c2cae8a3c1358b15d1e2f",
+    "lean/Proof/OperatorInverse.lean": "69eee771106674397ad3397306e2e39f70a27b9f978b59a08d9b6d36b2164832",
+    "lean/Proof/OperatorMain.lean": "c6481dd2b0894c071e864afd16c7603e0f20971414adb1fefcb5172c7778e280",
+    "lean/Proof/OperatorMatrix.lean": "8fa1b15ab0ccda777f873dd212a3004a49daaaf589770a2cbd96baa9e3389f93",
+    "lean/Proof/OperatorPerturbation.lean": "551ede93ddbde08c8558d7169f9a04ede6b52941b98a28cec109401793b4b986",
+    "lean/Proof/OperatorResolvent.lean": "03c2a8d82d0a8e851a75e0702bfef79dbde240f55d6d75ef0a749e278685b87d",
+    "lean/Proof/OperatorSupport.lean": "ea2e008959ef0bfc6bcfd39692640b23416b6b36c15d0336067d967074fc4801",
+    "lean/Proof/OperatorVelocity.lean": "6d271cf42b9d21942ace4472b7833c108faa63c0d5d249d137f7aa4818923d39",
+    "lean/Proof/OperatorWindow.lean": "39523fccd8ac4146d6ee95f6e3e0932f61f70f136274bb19398ca6bf0750fa07",
+    "lean/Proof/Score.lean": "63075585b3538ee45a0d223b0dfbc373cc5863ea148bcefffac0d305466dc559",
+    "lean/Proof/Sharpness.lean": "20bc29d978d2f5580bb9b6f96e40798cfb5249a388937f5a730c4d1fed5cc270",
+    "lean/Proof/SmallMoves.lean": "195fe2593b417c236838ed629521e8fe6de007e71e9f90ebed0ecf9fc401a238",
+    "lean/Proof/SpeedLimit.lean": "0f2234405945dfa823b60be9e58d1b4d6f7ecc579761794d75d8ea107994d112",
+    "lean/Solution.lean": "af259a6e1acc0dd59a7e2eb75b16b31a3d54a9b1cbca19f9f03e49296b2fe939",
+    "lean/Spectral.lean": "87dcf2b07d7b9ac3612e63815488d97f3857d1e3aaae0666671a838138bc0da0",
+    "lean/Spectral/AxiomCheck.lean": "a06901af3eb59b7b2a1d5dfdbcdae63100b46deb10ebf6e2cf8287b5b68994b2",
+    "lean/Spectral/BoundaryCheck.lean": "f8bc13119a2f9f6657fbd4be94a62f3c2f14080f1a862ddc4d3268c42c6fd659",
+    "lean/Spectral/Cayley/Basic.lean": "dd49547a8f57e90cceb61a9661d159d1af6060b3ddb198ee0ce2478874af4f85",
+    "lean/Spectral/Cayley/Inverse.lean": "83949b2937bafe049aeed97c941f13a72da827f4483c2cd8d4fbcc903c76fc7a",
+    "lean/Spectral/Cayley/Unitary.lean": "c893d9f0813e64d6a0d626474f0b8218c3870477afdcaa7345a8c564d0b25ad3",
+    "lean/Spectral/Helpers.lean": "9ca6414c1799cc70d03db920e9892a8326141a2dfd31d424cb391bd9893e9c75",
+    "lean/Spectral/PVM/Basic.lean": "ec2b97c532cf227ada2e172c50056fe398d3ed85ba5bc3979bca1e103b163288",
+    "lean/Spectral/PVM/Convergence.lean": "0150b05174e0afdf19c15f40e15f77ed8f2167f72a904b42e40d81420d0cb66e",
+    "lean/Spectral/PVM/Eigenvector.lean": "ce3ad02b369a8b9828f7865770f5a65488cf6773ca0b5abdbf6e8f1be3126dbe",
+    "lean/Spectral/PVM/Integral.lean": "53c7c08599677deaf0f88c43b0902d67c7b7fef181330a7136fa3c1c34fbbf9a",
+    "lean/Spectral/PVM/Localization.lean": "282fbbf0e435ad7f595a295c444f5af77fb006a1c5bd8820fff82b6cbef6ce19",
+    "lean/Spectral/PVM/PhaseApprox.lean": "3e34845b65f9e86dad8bbd5cf513f7881bd1e88e1de7286f437a229a5294b45f",
+    "lean/Spectral/PVM/Projections.lean": "bf237811fc9c7a97fe276308cbcbad4437b93e38ce050bef25271b72eaeeca14",
+    "lean/Spectral/PVM/Unbounded.lean": "d1b0ce6ce7182cc4a95d2b4c7997fb905616c746eae466e1109aa9f00ab86adf",
+    "lean/Spectral/Spectral/CayleyCalculus.lean": "07550cd926815576a379caee11ce2268316e6988f45d3e703dccc20dcfc08132",
+    "lean/Spectral/Spectral/Existence.lean": "458d6af113e975d984664ecbde30578ab46c6819cf60a50b90470403ab2e3970",
+    "lean/Spectral/Spectral/FuncCalc.lean": "3abe750aafa7eceaf4feeacda9179d03a7e587551035f294f689003f70912317",
+    "lean/Spectral/Spectral/Intrinsic.lean": "6b845c37b5f39dc05dbb461c889d8469d2561cfeeac6eaf952067430f361b98d",
+    "lean/Spectral/Spectral/Polarization.lean": "32d5ba5bdf5b98cfb5a73a85f237e8c5ac5319190fb3f2b3bc251b500f840d1e",
+    "lean/Spectral/Spectral/Uniqueness.lean": "de260fed75867fe617e2978ae40e201a3484c044841386523aaec728af45957d",
+    "lean/Spectral/Stone/Calculus.lean": "21684e7740d166a1f4e527f8992f1a227b8baf8c5fd1b6cb65bbc055850736a0",
+    "lean/Spectral/Stone/Generator.lean": "8646c9e00f27725231e861c9a53f9ef7676f8d3a350aa5c3288c7a2dcbc980ce",
+    "lean/Spectral/Stone/Intrinsic.lean": "d28d7587cf1aad211423c67f2b5e9a17c752632a8e67d4bdc39c3c3540747375",
+    "lean/Spectral/Stone/Relative.lean": "dfdae75ac43c08b0301ab4755b49ca9a3b3fd0e8d675243d9181c1047faeadab",
+    "lean/Spectral/Stone/Representation.lean": "273ae5953826b309cec995bf07e73dcfe436ee20ac17c96b4a3609115a5a672e",
+    "lean/Spectral/Stone/SelfAdjoint.lean": "a116dbc1ed8ac8743974ff0eb87056e066276eb9341d3f7fe4cec37c5e94a0f9",
+    "lean/Spectral/Stone/Theorem.lean": "6a42e9c111dc39642bc72ed59da3ae81fd2561c79113bcf3084aa468ee80b0f9"
+  },
+  "plumbing": {
+    "BLUEPRINT.md": "943b29141d628280ed5deeb431727d2219c23ca008763c5699824a77d8290455",
+    "README.md": "7717f0c74c289751e72f2a7fabbc90dd033e34e5e956f478bac9b89c09febffd",
+    "comparator.json": "127aa3c5b965175cee23f449e17386cc3ef54eab091bef2a5314b75caded3c75",
+    "formalization.yaml": "8e390f94a9d3c2e3b043381e035757593d4e590c47bbd51e7bcb8554655516b3",
+    "lake-manifest.json": "8e61902fa143b776ea0d186d5b4f358de9bb36ad5c15ad3d3092c61e9b63f1df",
+    "lakefile.toml": "a12dfb9b231c92463f2677c3eae2fcde330c71f27c58683d57a5bffaf3da3c7b",
+    "lean-toolchain": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7",
+    "notes/operator-final-nanoda-2.json": "ba036a4954bc1d61b0b3dd92e06e11d446a7f9bb092294f318cdacc00e5934f9",
+    "notes/operator-final-nanoda.json": "913cf9980a0c3914c82aebdd646519711f3213a15ca3df1860f6aeb6e935eeef",
+    "notes/operator-roots-2.json": "a77ba63e0b8c8c53212288f039713d099da8298e9dcce4f119beecaf15c9bfd0",
+    "notes/operator-roots.json": "b15912f3f9e83b4eb46d764794f7264d70bbb8c1f71ae07a3ce08bb85487a75e",
+    "notes/registry-abstract.txt": "2fae3a08a5ce81fb1914b5e9482ff877f7fa7ea6e8c167d4fa9dc8e32b05db34",
+    "reviews/README.md": "625db006e26b6cc4945c0ebc353339981849380ab00de77c3e463df82f028bf4",
+    "scripts/check_boundary.py": "c7e3eb2a2d8c81718baaa8f6b25a53691d3e7f24ddba52b12df32bb3351a3a46",
+    "scripts/check_operator_records.py": "2864ed89d31eba5c0f1a09c642095f6839e9f9732a2f0a28d441bdaeb175243b",
+    "scripts/negative_control.sh": "1025b05461fa7c97a63a7535738da3bfcb3a4a1be9d0233b23f9233c2b9f7f8f",
+    "scripts/operator_build.py": "cb61bc2a2ee9e0666d7b27270f861d43a36e33322e3523165791db78cd41ecaf",
+    "scripts/operator_command.py": "68005927787d7b2e40d46ff7ce298a999153b83a7972483eb476229472b10501",
+    "scripts/operator_export.py": "657a369381e21aadf013ebfca302bc1c975db569a581049e2baf683e16cbf1cf",
+    "scripts/operator_negative_control.py": "35f5278b068e0cce56f22b0e10fe4b7433e969ba68431105cbf711e7b33652b8",
+    "scripts/operator_static_audit.py": "ea2cf2b66d0156c7b57fc2a0f7d9d1052c24198456362718f1f12f00bd41b50c",
+    "scripts/rebuild_operator_paper.py": "88e8e27873d122ac0145a8531041cafb1e27d24470f5b89170bf3559c7156b32",
+    "scripts/run_comparator.sh": "f6f38f573f01dd568a9a01864057eea502816ad4b92323c43a7e4cbb2f3a1291"
+  },
+  "export": {
+    "path": ".lake/operator-block2.export",
+    "sha256": "7450b49e70dcc717d349df71d4200f9cf40f24c78222da7fb62e07129abe6a67",
+    "bytes": 451088721,
+    "roots": 21
+  },
+  "nanoda": {
+    "version": "0.4.31",
+    "sha256": "f3fcbe67999ab41acba0a24d8e979709d7fa8668bedaedcbc05d62a645915778"
+  },
+  "upstream": {
+    "revision": "d19e279f0ab244657f02ce678e8d67fa69e2f407",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "ported_modules": [
+      {
+        "upstream_file": "Spectral.lean",
+        "upstream_sha256": "72fefd96d748c257ffb8771ba932a0583655d7d904ca6449cb199452d3ae3f53",
+        "ported_file": "lean/Spectral.lean",
+        "ported_sha256": "87dcf2b07d7b9ac3612e63815488d97f3857d1e3aaae0666671a838138bc0da0"
+      },
+      {
+        "upstream_file": "Spectral/BoundaryCheck.lean",
+        "upstream_sha256": "91a5cf5fc0ffa1d915e66150ca17a2dff1c18b199d6cf1df7a81cbf68e23faae",
+        "ported_file": "lean/Spectral/BoundaryCheck.lean",
+        "ported_sha256": "f8bc13119a2f9f6657fbd4be94a62f3c2f14080f1a862ddc4d3268c42c6fd659"
+      },
+      {
+        "upstream_file": "Spectral/Cayley/Basic.lean",
+        "upstream_sha256": "ae8617ef0ea2d1e881e5948de36369ffdc6a6e0a5d05fe3ca19b176445af9216",
+        "ported_file": "lean/Spectral/Cayley/Basic.lean",
+        "ported_sha256": "dd49547a8f57e90cceb61a9661d159d1af6060b3ddb198ee0ce2478874af4f85"
+      },
+      {
+        "upstream_file": "Spectral/Cayley/Inverse.lean",
+        "upstream_sha256": "e6bcfff83b7750f43d2734df8f1ae8c624e6b3a9f1a6c95d879141a9445c2249",
+        "ported_file": "lean/Spectral/Cayley/Inverse.lean",
+        "ported_sha256": "83949b2937bafe049aeed97c941f13a72da827f4483c2cd8d4fbcc903c76fc7a"
+      },
+      {
+        "upstream_file": "Spectral/Cayley/Unitary.lean",
+        "upstream_sha256": "997e7050b2107fbbcfc1001bdcc6c7510439ee6d466cda776b0922cbfe0135ca",
+        "ported_file": "lean/Spectral/Cayley/Unitary.lean",
+        "ported_sha256": "c893d9f0813e64d6a0d626474f0b8218c3870477afdcaa7345a8c564d0b25ad3"
+      },
+      {
+        "upstream_file": "Spectral/Helpers.lean",
+        "upstream_sha256": "c01290468b2745346334958cf0393ac83ae181aa32cf965bf5e4dd79417faaf0",
+        "ported_file": "lean/Spectral/Helpers.lean",
+        "ported_sha256": "9ca6414c1799cc70d03db920e9892a8326141a2dfd31d424cb391bd9893e9c75"
+      },
+      {
+        "upstream_file": "Spectral/PVM/Basic.lean",
+        "upstream_sha256": "1af0d7337d8b114ce2dd76586f89632ac96795df59e1e862b9f0fbdee9a3b2f4",
+        "ported_file": "lean/Spectral/PVM/Basic.lean",
+        "ported_sha256": "ec2b97c532cf227ada2e172c50056fe398d3ed85ba5bc3979bca1e103b163288"
+      },
+      {
+        "upstream_file": "Spectral/PVM/Integral.lean",
+        "upstream_sha256": "9e30585f6bc6a52077c4615c7b21f7b07d090b93f6cf1e406485bad6de8cb7eb",
+        "ported_file": "lean/Spectral/PVM/Integral.lean",
+        "ported_sha256": "53c7c08599677deaf0f88c43b0902d67c7b7fef181330a7136fa3c1c34fbbf9a"
+      },
+      {
+        "upstream_file": "Spectral/PVM/Unbounded.lean",
+        "upstream_sha256": "8d572113b39e5a2a6e38f6a29dd888f26a94b37be6bc7d34480b7ecf9480a496",
+        "ported_file": "lean/Spectral/PVM/Unbounded.lean",
+        "ported_sha256": "d1b0ce6ce7182cc4a95d2b4c7997fb905616c746eae466e1109aa9f00ab86adf"
+      },
+      {
+        "upstream_file": "Spectral/Spectral/CayleyCalculus.lean",
+        "upstream_sha256": "f514826855d0e6a8ee375c7c9f86bd19cc7b412d1989179254e4424b1b7f2767",
+        "ported_file": "lean/Spectral/Spectral/CayleyCalculus.lean",
+        "ported_sha256": "07550cd926815576a379caee11ce2268316e6988f45d3e703dccc20dcfc08132"
+      },
+      {
+        "upstream_file": "Spectral/Spectral/Existence.lean",
+        "upstream_sha256": "1616c9a5e9177efdfefa86ae35fb85710c6790def2275bca65d24619930bd6c1",
+        "ported_file": "lean/Spectral/Spectral/Existence.lean",
+        "ported_sha256": "458d6af113e975d984664ecbde30578ab46c6819cf60a50b90470403ab2e3970"
+      },
+      {
+        "upstream_file": "Spectral/Spectral/FuncCalc.lean",
+        "upstream_sha256": "8576bb583ccbad736c13665db8ed9dab6516599fb4828f0feaea7124d2182a88",
+        "ported_file": "lean/Spectral/Spectral/FuncCalc.lean",
+        "ported_sha256": "3abe750aafa7eceaf4feeacda9179d03a7e587551035f294f689003f70912317"
+      },
+      {
+        "upstream_file": "Spectral/Spectral/Intrinsic.lean",
+        "upstream_sha256": "7ff9a45839420fdfed98bb4073b75e5eb07d71702fd52685483b839b4a48425a",
+        "ported_file": "lean/Spectral/Spectral/Intrinsic.lean",
+        "ported_sha256": "6b845c37b5f39dc05dbb461c889d8469d2561cfeeac6eaf952067430f361b98d"
+      },
+      {
+        "upstream_file": "Spectral/Spectral/Polarization.lean",
+        "upstream_sha256": "4bb502edb1f6040b474de0f6cecb74003c442f369c54bbfd108396f03abc2062",
+        "ported_file": "lean/Spectral/Spectral/Polarization.lean",
+        "ported_sha256": "32d5ba5bdf5b98cfb5a73a85f237e8c5ac5319190fb3f2b3bc251b500f840d1e"
+      },
+      {
+        "upstream_file": "Spectral/Spectral/Uniqueness.lean",
+        "upstream_sha256": "414c836c6612449325321d3bdcdcde5c9e5dcb880c2c42c635366a5b471977b8",
+        "ported_file": "lean/Spectral/Spectral/Uniqueness.lean",
+        "ported_sha256": "de260fed75867fe617e2978ae40e201a3484c044841386523aaec728af45957d"
+      },
+      {
+        "upstream_file": "Spectral/Stone/Generator.lean",
+        "upstream_sha256": "58e8f86a1e81966388bf9b0e219c0a059f94a6f12ef28a81863db9add01bb435",
+        "ported_file": "lean/Spectral/Stone/Generator.lean",
+        "ported_sha256": "8646c9e00f27725231e861c9a53f9ef7676f8d3a350aa5c3288c7a2dcbc980ce"
+      },
+      {
+        "upstream_file": "Spectral/Stone/Intrinsic.lean",
+        "upstream_sha256": "c3741da335716bc864914124eaaeac934ed9c2b598e39580fbe4605c4b60be76",
+        "ported_file": "lean/Spectral/Stone/Intrinsic.lean",
+        "ported_sha256": "d28d7587cf1aad211423c67f2b5e9a17c752632a8e67d4bdc39c3c3540747375"
+      },
+      {
+        "upstream_file": "Spectral/Stone/SelfAdjoint.lean",
+        "upstream_sha256": "403ae6c35ef4e2c2129c830d3141bcc5e3f0f5579a10b6f5344ac6b791bc271b",
+        "ported_file": "lean/Spectral/Stone/SelfAdjoint.lean",
+        "ported_sha256": "a116dbc1ed8ac8743974ff0eb87056e066276eb9341d3f7fe4cec37c5e94a0f9"
+      },
+      {
+        "upstream_file": "Spectral/Stone/Theorem.lean",
+        "upstream_sha256": "d0cba23b1969e455f1721f548e7d165c5b3756a7e168a72bcd5649ca021d73ff",
+        "ported_file": "lean/Spectral/Stone/Theorem.lean",
+        "ported_sha256": "6a42e9c111dc39642bc72ed59da3ae81fd2561c79113bcf3084aa468ee80b0f9"
+      }
+    ]
+  },
+  "boundary": {
+    "selected_matrix_statements_unchanged": true,
+    "existing_matrix_proofs_unchanged": true,
+    "inline_operator_definitions_identical": true,
+    "proof_holes": 0,
+    "deliberate_challenge_holes": 2
+  },
+  "block_base_revision": "ce9f284de05df8897c485e30bf05ec4214886fde",
+  "evidence_files": {
+    "notes/builds/b3-boundary-check.command.txt": "858d829eac24b9f60aaf840fb864dfb8482396b5db854d243945774e3d179033",
+    "notes/builds/b3-boundary-check.helper.txt": "d6a37584730ae91065057228e9763e2e47f0a8e05eb4a0ded161036ee38b3f6d",
+    "notes/builds/b3-boundary-check.json": "8a683d3899f4130ab0eb4f3f286ebaa2a7a027a1dd29b505fc00aa5833246ff8",
+    "notes/builds/b3-boundary-check.txt": "63fbbbb1fb7884c15c26b6dc69ca2df09bc90d3eb2493c5ba181fa592e9e61db",
+    "notes/builds/b3-comparator.command.txt": "3b7e7c31463efca1f82d5296814579e9933503b192a0e99c38aedc1f96e0c03b",
+    "notes/builds/b3-comparator.helper.txt": "915071f04eeac3508fff1d1102c05c9d89aa639aa69ee57e0d4a4122a4113f57",
+    "notes/builds/b3-comparator.json": "0b79ce68d33bcc1f64e2291e3f712a55b294969ffb5912f45658a5767eb4e016",
+    "notes/builds/b3-comparator.txt": "a60d42c14108b87e14ab179726b37512ec09ecf12012534b14177a3d0371129f",
+    "notes/builds/b3-paper-bibtex.txt": "e0665813b5b9b9b4953c5f095b2fa1420ca2f581d99f293d60db05acfb26a3cc",
+    "notes/builds/b3-paper-build.command.txt": "610da851f6c3189bbddeea965bf77aab539a8f268d3b6a62f576a5ea31b6bcdb",
+    "notes/builds/b3-paper-build.helper.txt": "7ce29801955392ef1bdd4963c45d30c6516240049d3051b768b3e413a8bf2314",
+    "notes/builds/b3-paper-build.json": "3f32867890d3c6027e6c19412e91c455360afede8bc3b972d471c60db515b13b",
+    "notes/builds/b3-paper-build.txt": "9346b65e278f7628eac6ad40506a05c0398271aa01fd19bfe35fe6f3e60d4ae2",
+    "notes/builds/b3-paper-contact-1.png": "0cc9657f88742b81ea70b2db6e6494491131ba686ac70ac738491804ca527dd4",
+    "notes/builds/b3-paper-contact-2.png": "e3acd32a9355651ead37ac7094502e3b7824ef125bae310e4302a68c1fc722e2",
+    "notes/builds/b3-paper-engine.txt": "cee323b2e52f1144d9a4e8df901e85ba855aa45213c65ec6a7b607c11b49ec73",
+    "notes/builds/b3-paper-extracted.txt": "d428ae128b1d7d2438d6fd6779024fe1d43bf3a5375332dd8d2e385fff693acc",
+    "notes/builds/b3-paper-info.txt": "588437aa42fb7acdee356f21aba0bc43f019a029cafa15e054d3ae6133d24f4f",
+    "notes/builds/b3-paper-inputs.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "notes/builds/b3-paper-latex-1.txt": "a88dae3b055255ea22579eb15e7121b8af937de4be16f17721204b54c80a270f",
+    "notes/builds/b3-paper-latex-2.txt": "1f452936532c2be6917614593fa4b26b608a771bc7cef5330b156abd8fde985e",
+    "notes/builds/b3-paper-latex-3.txt": "e27ac013aca62bfa5585bf773e17ab4e476651ab750e6cb580e0293b80cc6ff9",
+    "notes/builds/b3-paper-output.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "notes/builds/b3-paper-page-01.png": "40504bb00fa9c176929a5b1f74f6ab73ce142b52c3ebe5a7bd9d873bb4664b32",
+    "notes/builds/b3-paper-page-02.png": "7ee097780de4148c008e5975cd854a41adc101f6c37aea5562bdd66f4c422444",
+    "notes/builds/b3-paper-page-03.png": "5b446924074c744bd328bd4c7f1ad58436f49d13229a6e4dd19b971a1be36973",
+    "notes/builds/b3-paper-page-04.png": "8f5bfe7fce64724c47a86dfff55ffc7772e2ca841cf3097d5d1afceb9300a5d6",
+    "notes/builds/b3-paper-page-05.png": "29090d4f78e375362f1438968f98c3a443b4d0b05d3785f49e339fc3d0d98a41",
+    "notes/builds/b3-paper-page-06.png": "fd63636a9e9a3a1bed0f42ee46fcf75212f0359a7af6ad2c69c1dbef79541070",
+    "notes/builds/b3-paper-page-07.png": "0d4372e74bf082caa844375e6dc2d13212d9f579563d1c1377e667689ff7f654",
+    "notes/builds/b3-paper-page-08.png": "962d3667a3b59fb38ddca7fa5bb78b5ecd1ba6d5e3231a38caca8bb26042b4c1",
+    "notes/builds/b3-paper-page-09.png": "07a18029c2f47f35c4c8845832af8fff3bc10d7a007faa0ab5271b3d7283a122",
+    "notes/builds/b3-paper-page-10.png": "ce4993bf93b709149ca1e44cad9951d37ce27f0480051c5401159a495c1f9aa4",
+    "notes/builds/b3-paper-page-11.png": "4c6fbb4bd37da3b0192547535524283fd0cdfb3cb6f637d4896a81e9a0b12286",
+    "notes/builds/b3-paper-page-12.png": "e22ddec2b493a6e8ec06aaf9884c4eb8a019f4f9b60aa28aa70e398f6e4405af",
+    "notes/builds/b3-paper-receipt.json": "a8c065218a976dd5146a2457a817999a5d7ea2b14b434dc1e0ff817b14d2acc7",
+    "notes/builds/b3-paper-render.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "notes/builds/b3-paper-text.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "notes/builds/b3-records-check.txt": "0d09336a2aa2d1dde60f812d02dd4f0f75a935634143318a69f65d81d1f4dfde",
+    "notes/builds/b3-workspace-style.txt": "6780b79b3ae6ecf7077d82c06f4ea945fae52a660b6cc025c51fb703e7b89706",
+    "notes/builds/b3-yaml-abstract.json": "60b87e6f78a7672ed03eb4868ecc666cdbbcb1545fb0d7f122bd4b5f4f072063",
+    "notes/paper-audit-3.json": "9284401d845c5c41b513c1f8e843ef0fc2f0e7005bce34a36a93be7c8e3ba442",
+    "notes/records-audit-3.json": "0d09336a2aa2d1dde60f812d02dd4f0f75a935634143318a69f65d81d1f4dfde",
+    "notes/verification-3.md": "ed8230fa0e7d3f2f9c01462a15657e08bb8a63396c5095689155f7327d153d40"
+  },
+  "paper": {
+    "paper/figures/interlace.tex": "1ae94fbba33c6551da003d60712b885ddef196f6a35c17f8198c4102c589bfab",
+    "paper/figures/score.tex": "f9b5a8838632fb8959da096d8c283c072d39eb3dfebe055893882870967a2d7c",
+    "paper/paper.pdf": "55d152276bf0b957356a6fb7cbd1065e121073695975642e997688222fe45972",
+    "paper/paper.tex": "678d51400931b18388e9ed2213f8442cedba59435ac5981d06b36dd078adc29f",
+    "paper/refs.bib": "0aca85dbb987c7b5d4b5d9c0e1b64ab66aaab094b0cb60124871b66f95e1b3be",
+    "paper/style.sty": "cdea35ff739a687fdfbcbbffb9661db802d74fa2476059273d7509edd94dfe2f"
+  },
+  "comparator": {
+    "enable_nanoda": true,
+    "lean_executable": "~/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean",
+    "nanoda_executable": "~/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/nanoda_bin",
+    "all_four_targets_accepted": true,
+    "local_sandbox_disabled": true
+  }
+}

@@ -78,7 +78,8 @@ of the two sets are disjoint and together contain the spectrum of $B$.}
 \label{fig:interlace}
 \end{figure}
 
-The Lean proof covers Hermitian matrices, the finite-dimensional setting of the question.
+The Lean proof covers Hermitian matrices and self-adjoint operators on arbitrary complex Hilbert spaces,
+including unbounded operators, and proves sharpness of the half-gap threshold.
 % Name the reader, and what they need.
 This note assumes the spectral theorem and Fourier inversion. No knowledge of Lean is needed.
 Section~\ref{sec:proof} gives the argument for matrices and points out which steps need care on a
@@ -393,8 +394,8 @@ Taking adjoints in the two products and using the triangle inequality gives
 
 \section{Unbounded operators}\label{sec:unbounded}
 
-% The domain arguments for unbounded A, in named steps. The Lean proof covers matrices only, where
-% every step below is automatic, so this section has no Lean file.
+% The domain arguments for unbounded A are formalized in lean/Proof/Operator* and lean/Spectral/.
+% Each step below names its Lean implementation; BLUEPRINT.md records the complete map.
 Let $D=\operatorname{dom}A$. We may have $x\in\operatorname{ran}P$ but $x\notin D$.
 For example, let $e_k,f_k$ for $k\ge1$ form an orthonormal basis. Take
 \[
@@ -418,7 +419,8 @@ Thus $x\notin D$. We need the derivative of $U(t)x$ even in this case.
 
 Steps~1--2 check the inverse on its domain. Steps~3--4 give the derivative on every
 vector. Step~6 replaces eigenvectors by spectral pieces. Steps~5 and~7 carry over the
-scalar and projection estimates. The Lean formalization covers matrices only.
+scalar and projection estimates. The Lean formalization covers these steps for possibly unbounded
+self-adjoint operators, constructs both spectral measures, and proves the bound for every representing pair.
 
 \medskip\noindent\textbf{Step 1. The common domain of $A$ and $B$.}
 Define $B=A+V$ on the dense domain $D$. By definition,
@@ -445,6 +447,7 @@ for every Borel $g$ with finite right side. Taking $g(s)=s$ gives the domain tes
 \[
  h\in D\quad\Longleftrightarrow\quad\int_\R s^2\,d\mu_{T,h}(s)<\infty .
 \]
+\lean{Proof/OperatorPerturbation.lean}
 
 \medskip\noindent\textbf{Step 2. The inverse maps into $D$.}
 Take $\lambda\in\R$ with $\delta=\operatorname{dist}(\lambda,\sigma\cup\Sigma)>v$.
@@ -489,6 +492,10 @@ triangle inequality. Thus $|s-r|\ge d-v=a$, and likewise for $s\in\Sigma$ and $r
 As $v<d/2<a$, the window $O_{d/2}(\sigma)$ includes $\sigma_v$ and misses $\Sigma_v$.
 The spectral measure of $B$ is supported on its spectrum, so
 $Q=E_B(\sigma_v)$ and $I-Q=E_B(\Sigma_v)$.
+\lean{Proof/OperatorResolvent.lean}
+\lean{Proof/OperatorSupport.lean}
+\lean{Proof/OperatorInverse.lean}
+\lean{Proof/OperatorWindow.lean}
 
 \medskip\noindent\textbf{Step 3. What can we differentiate?}
 For $T=A,B$ write $W_T(t)=e^{itT/a}$. The groups are unitary since $|e^{its/a}|=1$.
@@ -524,6 +531,7 @@ disappears from the squared norm, leaving
 \]
 At each $s$ the integrand tends to zero. Here $|e^{iu}-1|\le|u|$ gives the bound
 $(|s|/a+|s|/a)^2=4s^2/a^2$. This time dominated convergence uses precisely $h\in D$.
+\lean{Spectral/Stone/Calculus.lean}
 
 \medskip\noindent\textbf{Step 4. Differentiate the product on every vector.}
 For the vector $x$ at the start of this section, $Ax$ is undefined.
@@ -620,6 +628,8 @@ The error in replacing the average of $G(s)h$ by its value at $t$ satisfies
 Strong continuity makes the supremum tend to zero as $b\to0$. This proves differentiability
 with continuous derivative $G(t)h$.
 \end{proof}
+\lean{Spectral/Stone/Relative.lean}
+\lean{Proof/OperatorVelocity.lean}
 
 \medskip\noindent\textbf{Step 5. Return to the scalar score.}
 For every unit vector $x$, Lemma~\ref{lem:velocity} lets us differentiate
@@ -632,6 +642,7 @@ $f(t)=\Re\langle x,U(t)x\rangle$ is continuously differentiable, $|f|\le1$,
 and the two estimates in Lemma~\ref{lem:speed} hold. These give \eqref{eq:pointwise},
 absolute convergence in \eqref{eq:parts}, integration by parts on $|t|\ge\varepsilon$
 and the limit $\varepsilon\to0$ exactly as in Lemma~\ref{lem:score}.
+\lean{Proof/OperatorVelocity.lean}
 
 \medskip\noindent\textbf{Step 6. Replace eigenvectors by spectral pieces.}
 Since $W_A(-t)=W_A(t)^*$, we have $\langle x,U(t)x\rangle=\langle W_A(t)x,W_B(t)x\rangle$.
@@ -714,6 +725,7 @@ norm bounds above. Dominated convergence now gives
 =\lim_{n\to\infty}\int_\R K(t)\langle X_n(t),Y_n(t)\rangle\,dt=0.
 \]
 The construction used only the separate spectral measures of $A$ and $B$.
+\lean{Proof/OperatorBlindSpot.lean}
 
 \medskip\noindent\textbf{Step 7. The uniform angle bound.}
 For unit $x$, write $R(x)$ for its score. Step~5 gives
@@ -747,6 +759,9 @@ The same $\gamma$ works for every $h$, so $\|P-Q\|\le\sqrt{1-\gamma^2}<1$.
 Even if the norm is not attained, this rules out a sequence of unit vectors $h_n$ for which
 $\|(P-Q)h_n\|\to1$. The proof imposes no restriction on the rank of $V$ or on the
 interlacing of the two spectral sets.
+\lean{Proof/OperatorGeometry.lean}
+\lean{Proof/OperatorMain.lean}
+\lean{Proof/OperatorWindow.lean}
 
 \section{Open questions}\label{sec:open}
 

@@ -4,13 +4,13 @@ version: "v0.4"
 project:
   name: "The half-gap threshold for spectral-subspace rotation"
   description: >-
-    Let A be a self-adjoint operator, possibly unbounded, on any complex Hilbert space,
-    whose real spectrum splits into nonempty closed sets at pairwise distance at least d > 0.
-    For a bounded self-adjoint V with norm below d/2, the spectral projections of A for
-    either component and A + V for its open d/2 neighborhood differ by norm strictly below one.
-    Both spectral measures exist, and the inequality holds for every representing pair.
-    The constant 1/2 is sharp: the existing two-dimensional diagonal midpoint example gives
-    projection distance one at perturbation norm d/2. The original matrix results are retained.
+    Let A be a self-adjoint operator, possibly unbounded, on a complex Hilbert space, whose spectrum splits into
+    two nonempty closed parts at distance at least d > 0, and let V be a bounded self-adjoint operator with ‖V‖
+    < d/2. Then the spectral subspace of each part turns by less than a right angle: the spectral projection P
+    of A for the part and the spectral projection Q of A + V for the points within d/2 of it satisfy ‖P − Q‖ <
+    1. The constant 1/2 is sharp: for A = diag(0, d) and V = diag(d/2, −d/2), both eigenvalues meet at the
+    midpoint d/2 and ‖P − Q‖ = 1. This answers a question of Kostrykin, Makarov and Motovilov; the best earlier
+    constant was 0.4548.
   authors:
     - "Ezzeri Esa"
   responsible_maintainers:
@@ -57,7 +57,7 @@ sources:
     note: >-
       Ported from Lean 4.33.0 to this repository's Lean 4.37.0-rc1 and Mathlib pin.
       Reusable foundation for the completed operator proof. The supplied library has no
-      SP-01 assumptions. Current local evidence: notes/verification-2.md.
+      SP-01 assumptions. Current local evidence: notes/verification-3.md.
   - title: "On a subspace perturbation problem"
     authors:
       - "Vadim Kostrykin"
@@ -86,7 +86,7 @@ status:
     The full operator threshold on every complex Hilbert space, including unbounded self-adjoint A,
     and sharpness at norm d/2, with existence and universal quantification over representing PVMs.
     The two original Hermitian-matrix results are retained unchanged. Local Lean, NanoDa and
-    Comparator records are in notes/verification-2.md. Linux Palomar preflight remains pending.
+    Comparator records are in notes/verification-3.md. Linux Palomar preflight remains pending.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -129,7 +129,7 @@ automation:
       tool_setup: >-
         Ported the supplied spectral/Stone library, completed the operator proof and bridged
         the original matrix sharpness example to operators. Local Lean, NanoDa and Comparator
-        checks, including operator negative controls, are in notes/verification-2.md.
+        checks, including operator negative controls, are in notes/verification-3.md.
       prompting_notes: >-
         Follow the supplied operator brief, the paper's seven operator steps and local-only limits.
   notes: >-
@@ -155,7 +155,7 @@ review:
     The two original matrix statements passed the boundary and axiom check on 2026-12-13 at
     4cf05e7, and the negative control rejected a weakened threshold statement; no
     existing matrix proof file or selected matrix statement has changed since. New operator
-    results and their dependencies passed the local checks in notes/verification-2.md.
+    results and their dependencies passed the local checks in notes/verification-3.md.
     Claude reviewed the operator statement (relayed by the user on 2026-12-14), confirming
     the resolvent spectrum, PVM, representation, sum, window and stronger quantifier scope.
     The user requested existence plus the bound for every representing pair, implemented here.

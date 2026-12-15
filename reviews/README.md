@@ -1,37 +1,42 @@
 # Reviews
 
-Audits of the written proof in `paper/`. Catalogs and registries ask who checked the
-argument; this folder is the answer.
+Informal AI audits of the written proof in `paper/`; no human expert review is claimed.
+Each audit names its verdict, source revision/hash, reviewer, checks and exclusions.
 
-One file per audit, named `<yyyy-mm-dd>-<reviewer>.md`. Each says, in this order:
-
-1. **Verdict**, in one line: correct, correct after fixes, or gap found.
-2. **What was read**: the file, its revision and its SHA-256.
-3. **Who**: the reviewer, and whether they took any part in writing the text they checked.
-4. **What was checked**, step by step, and how: by hand, numerically, or in Lean.
-5. **What was not checked**, said plainly.
-
-An example verdict line:
-
-> Correct. Read `paper/paper.tex` at `1b4fde1` (SHA-256 `3f2a…`); every step re-derived by hand;
-> the remark in Section 3 not checked.
-
-## Audits in this folder
-
-The audits covered three revisions of the paper. The final paper is `paper/paper.tex`, 774 lines, 12 pages,
-SHA-256 `c294f12a7a560a75e05c810295365da2c9e903c1d974c0417db579ab8d3adbf3`.
+The paper before block 3 (`ce9f284`) had 774 lines and 12 pages, SHA-256
+`c294f12a7a560a75e05c810295365da2c9e903c1d974c0417db579ab8d3adbf3`.
 
 | Audit | Revision read | Scope | Verdict |
-|---|---|---|---|
-| [AI referee](2026-12-12-independent-ai-referee.md), 12-12 | first draft before its fixes: 338 lines, 5 pages, SHA-256 `1ef08418…` | the argument as then written, before the unbounded-operator argument (now Section 3) was expanded | correct; seven presentation fixes, applied in commit ff6d63f |
-| [AI mathematics check](2026-12-13-ai-mathematics-check.md), 12-13, by the agent that assembled the revision | merged revision: 725 lines, 11 pages, SHA-256 `b300f35c…` | every derivation, the unbounded case included | correct |
-| [AI reader test, round one](2026-12-13-ai-reader-test-round-one.md), 12-13, by the same agent | the merged revision | whether a reader can follow every step | six steps the reader had to supply; all addressed in the round-two revision |
-| [AI reader test 1](2026-12-13-ai-reader-test-1.md), 12-13 | round-two revision: 778 lines, 12 pages, SHA-256 `6a873d67…` | the whole paper and the ten revised passages | pass, zero marks |
-| [AI reader test 2](2026-12-13-ai-reader-test-2.md), 12-13 | the same round-two revision | the whole paper and the 18 changed passages | pass, zero marks |
+| --- | --- | --- | --- |
+| [AI referee][ref] | first draft, 338 lines | argument before expanded Section 3 | correct; seven fixes applied |
+| [Mathematics check][math] | merged, 725 lines | every derivation, including operators | correct |
+| [Reader round one][round1] | merged revision | reader-supplied steps | six passages revised |
+| [Reader test 1][reader1] | round two, 778 lines | paper and ten revised passages | pass, zero marks |
+| [Reader test 2][reader2] | same round two | paper and eighteen changed passages | pass, zero marks |
 
-The round-two revision and the final paper have identical text: the final removes four `\newpage` lines. All
-audits are informal reviews by AI agents; no human expert has reviewed any revision.
+The mathematics checker and round-one reader were the agent that assembled the merged revision.
+The two round-two reader tests were independent. Those audits covered the revisions they identify.
+Round two and the paper before block 3 had identical text except for four removed `\newpage` commands.
+The first referee's fixes were applied in `ff6d63f`; its first-draft hash is in that audit.
 
-The audited revisions are kept byte for byte in [revisions/](revisions/): `merged-b300f35c.tex` and
-`round-two-6a873d67.tex`, so each hash above can be checked. The first draft the AI referee read was not kept;
-its hash is recorded in that audit.
+Audited snapshots are preserved byte for byte in [revisions/](revisions/):
+`merged-b300f35c.tex` and `round-two-6a873d67.tex`. The first draft was not retained.
+
+## What changed since the last audit
+
+1. Updated the Lean scope in the introduction and the unbounded-section comment and summary:
+   matrices and possibly unbounded self-adjoint operators, including sharpness and the universal PVM bound.
+2. Added `\lean{...}` file references to all seven unbounded-operator steps, matching `BLUEPRINT.md`.
+
+No mathematics or other proof text changed: after removing those scope statements, comments and
+Lean annotations, the source matches `ce9f284`. Check: `notes/paper-audit-3.json`.
+The current source has 789 lines; the rebuilt PDF has 12 pages. Current TeX SHA-256:
+`678d51400931b18388e9ed2213f8442cedba59435ac5981d06b36dd078adc29f`.
+All pages were rendered and visually checked; final LaTeX has no warnings. See `notes/verification-3.md`.
+These record updates were not part of the earlier informal mathematical audits.
+
+[ref]: 2026-12-12-independent-ai-referee.md
+[math]: 2026-12-13-ai-mathematics-check.md
+[round1]: 2026-12-13-ai-reader-test-round-one.md
+[reader1]: 2026-12-13-ai-reader-test-1.md
+[reader2]: 2026-12-13-ai-reader-test-2.md

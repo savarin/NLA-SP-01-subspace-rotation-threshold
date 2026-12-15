@@ -42,5 +42,5 @@ and the operator norm. It invokes the original matrix example, whose midpoint is
 - Finite nearest-point phase representatives stay in their sets; convergence is needed only almost everywhere.
 - Keep closed perturbation neighborhoods and the open half-gap window distinct at their endpoints.
 - Shared helper logs can collide; task-local capture records the actual command (`notes/README.md`).
-- Block 1 evidence is historical: `notes/verification.md`. Current block: `notes/verification-2.md`.
+- Proof evidence: `notes/verification-2.md`; enabled Comparator/NanoDa and paper records: `notes/verification-3.md`.
 - Local kernel/Comparator checks do not constitute Linux Palomar preflight or catalog promotion.

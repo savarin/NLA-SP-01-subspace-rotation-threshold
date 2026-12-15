@@ -20,7 +20,7 @@ Completed former obligations:
    resolvent spectrum, Borel projections and norm; the existing matrix example gives operator sharpness.
 
 No mathematical component premise remains open for the selected operator results.
-Current verification and its limits are in `verification-2.md`; block 1's `verification.md` is historical.
+Proof verification: `verification-2.md`; enabled two-kernel Comparator and paper records: `verification-3.md`.
 Linux Palomar preflight, the protected full run and catalog promotion remain separate, unperformed steps.
 Nothing may be pushed, published, submitted or sent outside without the user's authorization.
 

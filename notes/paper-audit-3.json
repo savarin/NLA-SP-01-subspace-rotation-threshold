@@ -1,0 +1,36 @@
+{
+  "base": "ce9f284",
+  "base_sha256": "c294f12a7a560a75e05c810295365da2c9e903c1d974c0417db579ab8d3adbf3",
+  "source_sha256": "678d51400931b18388e9ed2213f8442cedba59435ac5981d06b36dd078adc29f",
+  "mathematical_text_unchanged": true,
+  "authorized_scope_replacements": 2,
+  "step_files": {
+    "1": [
+      "Proof/OperatorPerturbation.lean"
+    ],
+    "2": [
+      "Proof/OperatorResolvent.lean",
+      "Proof/OperatorSupport.lean",
+      "Proof/OperatorInverse.lean",
+      "Proof/OperatorWindow.lean"
+    ],
+    "3": [
+      "Spectral/Stone/Calculus.lean"
+    ],
+    "4": [
+      "Spectral/Stone/Relative.lean",
+      "Proof/OperatorVelocity.lean"
+    ],
+    "5": [
+      "Proof/OperatorVelocity.lean"
+    ],
+    "6": [
+      "Proof/OperatorBlindSpot.lean"
+    ],
+    "7": [
+      "Proof/OperatorGeometry.lean",
+      "Proof/OperatorMain.lean",
+      "Proof/OperatorWindow.lean"
+    ]
+  }
+}
