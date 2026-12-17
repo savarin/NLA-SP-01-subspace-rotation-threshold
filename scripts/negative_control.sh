@@ -22,15 +22,15 @@ CONFIG_PY
 )
 CHALLENGE="lean/${MODULE//.//}.lean"
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/negative-control-XXXXXX")
-rsync --exclude=.env "$CHALLENGE" "$WORK/original.lean"
+cp "$CHALLENGE" "$WORK/original.lean"
 
 restore() {
   local result=$?
   trap - EXIT
-  rsync --exclude=.env "$WORK/original.lean" "$CHALLENGE"
+  cp "$WORK/original.lean" "$CHALLENGE"
   echo "Restoring the original Challenge and rebuilding ..."
-  if ! lake build "$MODULE" > "$WORK/restore.txt" 2>&1; then
-    cat "$WORK/restore.txt"
+  if ! lake build "$MODULE" > "$WORK/restore.log" 2>&1; then
+    cat "$WORK/restore.log"
     result=1
   fi
   rm -rf "$WORK"
@@ -41,13 +41,13 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 echo "[1/3] Baseline: Comparator must accept $CONFIG as written"
-if ! bash scripts/run_comparator.sh "$CONFIG" > "$WORK/baseline.txt" 2>&1; then
-  cat "$WORK/baseline.txt"
+if ! bash scripts/run_comparator.sh "$CONFIG" > "$WORK/baseline.log" 2>&1; then
+  cat "$WORK/baseline.log"
   echo "FAIL: baseline Comparator run failed"
   exit 1
 fi
-if ! grep --exclude=.env -qi "Your solution is okay" "$WORK/baseline.txt"; then
-  cat "$WORK/baseline.txt"
+if ! grep -qi "Your solution is okay" "$WORK/baseline.log"; then
+  cat "$WORK/baseline.log"
   echo "FAIL: baseline did not accept the solution"
   exit 1
 fi
@@ -65,21 +65,21 @@ if text.count(change["before"]) != 1:
     raise SystemExit("Expected exactly one occurrence of the text to change")
 path.write_text(text.replace(change["before"], change["after"]))
 MUTATE_PY
-lake build "$MODULE" > "$WORK/mutated-build.txt" 2>&1 || {
-  cat "$WORK/mutated-build.txt"
+lake build "$MODULE" > "$WORK/mutated-build.log" 2>&1 || {
+  cat "$WORK/mutated-build.log"
   exit 1
 }
 
 echo "[3/3] Comparator must now reject $THEOREM ..."
 STATUS=0
-bash scripts/run_comparator.sh "$CONFIG" > "$WORK/mutated.txt" 2>&1 || STATUS=$?
-tail -n 8 "$WORK/mutated.txt"
+bash scripts/run_comparator.sh "$CONFIG" > "$WORK/mutated.log" 2>&1 || STATUS=$?
+tail -n 8 "$WORK/mutated.log"
 if (( STATUS == 0 )); then
   echo "FAIL: Comparator accepted the changed statement"
   exit 1
 fi
-if grep --exclude=.env -Fq "Challenge and solution theorem statement do not match: '$THEOREM'" "$WORK/mutated.txt" ||
-    grep --exclude=.env -Fxq "FAIL $THEOREM" "$WORK/mutated.txt"; then
+if grep -Fq "Challenge and solution theorem statement do not match: '$THEOREM'" "$WORK/mutated.log" ||
+    grep -Fxq "FAIL $THEOREM" "$WORK/mutated.log"; then
   echo "PASS: Comparator rejected the changed statement"
 else
   echo "FAIL: no statement-mismatch rejection for the selected theorem"

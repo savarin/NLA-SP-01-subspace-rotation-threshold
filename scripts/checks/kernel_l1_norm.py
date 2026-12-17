@@ -4,7 +4,7 @@
 K(t) = 2 (sin t - t cos t) / t^3. Prints the integral of K (exactly pi), its L1 norm
 ||K||_1 (about 3.872), and the bound sqrt(1 - gamma^2), gamma = pi (1 - c^2) / (2 ||K||_1),
 c = v / (d - v), at a few values of v/d. Pure Python; a few seconds at most.
-Usage: python3 scripts/kernel_l1_norm.py
+Usage: python3 scripts/checks/kernel_l1_norm.py
 """
 
 import math

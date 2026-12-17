@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
 """Comparator must reject weakening the operator threshold and its universal quantifier.
 
-Run inside the resource guard. Original Challenge bytes and its build are restored on every exit.
-All child temporary files and immutable transcripts remain within this working copy.
+Usage, from the repository root: python3 scripts/checks/operator_negative_control.py
+(on macOS with LOCAL=1, as for scripts/run_comparator.sh). It changes the operator theorem in
+lean/Challenge.lean twice, d / 2 to d and for-all to exists, and requires Comparator to reject each.
+The original Challenge bytes and its build are restored on every exit.
 """
 import os
-import re
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 TARGET = "NLA.SP01.operator_half_gap_threshold"
 
 
 def main():
-    if len(sys.argv) != 2 or not re.fullmatch(r"[a-z0-9-]+", sys.argv[1]):
-        raise SystemExit("usage: operator_negative_control.py <label>")
-    label = sys.argv[1]
+    if len(sys.argv) != 1:
+        raise SystemExit("usage: python3 scripts/checks/operator_negative_control.py")
     challenge = ROOT / "lean/Challenge.lean"
     original = challenge.read_bytes()
     text = original.decode()
@@ -33,18 +33,15 @@ def main():
     for before, _after in mutations.values():
         if text.count(before) != 1:
             raise SystemExit("Expected exactly one occurrence of each operator mutation")
-    temporary = ROOT / ".lake/task-tmp"
-    temporary.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="operator-control-", dir=temporary) as scratch:
-        env = dict(os.environ, LOCAL="1", TMPDIR=scratch)
+    with tempfile.TemporaryDirectory(prefix="operator-control-") as scratch:
+        env = dict(os.environ, TMPDIR=scratch)
 
         def run(tag, command):
-            output = ROOT / "notes/builds" / f"{label}-{tag}.txt"
-            with output.open("x") as stream:
-                result = subprocess.run(command, cwd=ROOT, env=env,
-                                        stdout=stream, stderr=subprocess.STDOUT)
-            raw = output.read_text()
-            print(f"{tag}: exit {result.returncode}; {output.relative_to(ROOT)}", flush=True)
+            result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True)
+            raw = result.stdout + result.stderr
+            print(f"{tag}: exit {result.returncode}", flush=True)
+            if result.returncode and (tag in ("baseline", "restore") or tag.endswith("-build")):
+                print(raw[-2000:], flush=True)
             return result.returncode, raw
 
         try:

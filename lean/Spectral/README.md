@@ -19,17 +19,17 @@ so another project on the same pins can reuse it without renaming declarations.
 
 `Helpers.lean` supplies shared imports. `BoundaryCheck.lean` checks the upstream
 surface signatures. Port changes and check results are recorded in
-`../../notes/spectral-port.md`; raw helper output stays local (`notes/builds/`, not published).
+`../../verification/spectral-port.md`.
 
 The port adds `module`, public imports, and exposed public definitions. Helpers
 used by exposed definitions must themselves be public; proof-only helpers stay
 private where possible. Statement signatures and proof obligations are retained.
 
-Check only through the resource guard (`BUILD_GUARD`, see `scripts/operator_build.py`), from the project root.
+Build from the project root with `lake build`.
 
 Generic extensions on the same pins:
 
 - `PVM/Convergence.lean`, `PhaseApprox.lean`, `Localization.lean`: bounded convergence and spectral support.
 - `PVM/Projections.lean`, `Eigenvector.lean`: scalar-a.e. set congruence and eigenvector support.
 - `Stone/Calculus.lean`, `Relative.lean`, `Representation.lean`: orbit calculus and representation independence.
-- `AxiomCheck.lean`: capstone axiom report; downstream operator audit roots are in `notes/operator-roots.json`.
+- `AxiomCheck.lean`: capstone axiom report; downstream operator audit roots are in `../../verification/operator-roots.json`.
