@@ -11,7 +11,7 @@ All four selected statements are proved in `lean/Solution.lean` and checked by C
 
 Both operator conclusions assert existence of representing PVMs **and** the bound for every such pair.
 Claude's statement review, relayed by the user in block 2, confirms fidelity and greater generality
-(any Hilbert space, any lower gap bound). Comparison: `notes/operator-statement.md`.
+(any Hilbert space, any lower gap bound). Comparison: [operator-statement.md](https://github.com/savarin/NLA-SP-01-subspace-rotation-threshold/blob/a793523/notes/operator-statement.md).
 
 ## Proof map
 
@@ -41,6 +41,4 @@ and the operator norm. It invokes the original matrix example, whose midpoint is
 - Import the bounded-operator C-star instance explicitly; phase-formula transport is algebraic.
 - Finite nearest-point phase representatives stay in their sets; convergence is needed only almost everywhere.
 - Keep closed perturbation neighborhoods and the open half-gap window distinct at their endpoints.
-- Shared helper logs can collide; task-local capture records the actual command (`notes/README.md`).
-- Proof evidence: `notes/verification-2.md`; enabled Comparator/NanoDa and paper records: `notes/verification-3.md`.
-- Local kernel/Comparator checks do not constitute Linux Palomar preflight or catalog promotion.
+- Run records: [verification/](verification/); the README's Verification table lists each run.

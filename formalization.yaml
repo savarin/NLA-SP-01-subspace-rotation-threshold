@@ -57,7 +57,7 @@ sources:
     note: >-
       Ported from Lean 4.33.0 to this repository's Lean 4.37.0-rc1 and Mathlib pin.
       Reusable foundation for the completed operator proof. The supplied library has no
-      SP-01 assumptions. Current local evidence: notes/verification-3.md.
+      SP-01 assumptions. Port record: verification/spectral-port.md.
   - title: "On a subspace perturbation problem"
     authors:
       - "Vadim Kostrykin"
@@ -85,8 +85,8 @@ status:
   scope: >-
     The full operator threshold on every complex Hilbert space, including unbounded self-adjoint A,
     and sharpness at norm d/2, with existence and universal quantification over representing PVMs.
-    The two original Hermitian-matrix results are retained unchanged. Local Lean, NanoDa and
-    Comparator records are in notes/verification-3.md. Linux Palomar preflight remains pending.
+    The two original Hermitian-matrix results are retained unchanged. Lean, NanoDa and
+    Comparator records are in verification/2026-12-16-e005fa4/.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -128,8 +128,8 @@ automation:
       framework: "Codex"
       tool_setup: >-
         Ported the supplied spectral/Stone library, completed the operator proof and bridged
-        the original matrix sharpness example to operators. Local Lean, NanoDa and Comparator
-        checks, including operator negative controls, are in notes/verification-3.md.
+        the original matrix sharpness example to operators. The operator negative control
+        is scripts/checks/operator_negative_control.py.
       prompting_notes: >-
         Follow the supplied operator brief, the paper's seven operator steps and local-only limits.
   notes: >-
@@ -156,7 +156,7 @@ review:
     The two original matrix statements passed the boundary and axiom check on 2026-12-13 at
     4cf05e7, and the negative control rejected a weakened threshold statement; no
     existing matrix proof file or selected matrix statement has changed since. New operator
-    results and their dependencies passed the local checks in notes/verification-3.md.
+    results and their dependencies passed the checks in verification/2026-12-16-e005fa4/.
     Claude reviewed the operator statement (relayed by the user on 2026-12-14), confirming
     the resolvent spectrum, PVM, representation, sum, window and stronger quantifier scope.
     The user requested existence plus the bound for every representing pair, implemented here.

@@ -1,0 +1,68 @@
+slot.py: exit, exit 0, peak 4.3 GiB, cleanup complete
+✔ [6180/6221] Built Proof.Defs (3.4s)
+✔ [6185/6221] Built Proof.OperatorDefs (3.3s)
+✔ [6186/6221] Built Spectral.Stone.Generator (3.5s)
+✔ [6187/6221] Built Spectral.Cayley.Basic (3.6s)
+⚠ [6191/6223] Built Proof.Sharpness (1.3s)
+warning: lean/Proof/Sharpness.lean:25:36: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+warning: lean/Proof/Sharpness.lean:72:4: `simp [Set.mem_range, Fin.exists_fin_two, f, eq_comm]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: lean/Proof/Sharpness.lean:72:4: Try this:
+  [apply] simp only [Set.mem_range, Fin.exists_fin_two, Fin.isValue, Set.union_singleton, Set.mem_insert_iff,
+    Set.mem_singleton_iff]
+info: lean/Proof/Sharpness.lean:73:4: `exact or_comm`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 72!
+✔ [6197/6223] Built Proof.SpeedLimit (1.3s)
+✔ [6199/6223] Built Proof.Kernel (1.4s)
+✔ [6204/6237] Built Proof.SmallMoves (1.5s)
+✔ [6213/6245] Built Spectral.Cayley.Unitary (1.2s)
+✔ [6219/6281] Built Spectral.Stone.SelfAdjoint (1.5s)
+✔ [6261/6351] Built Proof.BlindSpot (1.3s)
+✔ [6324/6435] Built Spectral.Cayley.Inverse (1.3s)
+✔ [6393/6571] Built Spectral.PVM.Basic (1.2s)
+✔ [6531/6571] Built Spectral.Spectral.Polarization (1.4s)
+✔ [6532/6583] Built Proof.Score (3.4s)
+✔ [6541/6610] Built Proof.OperatorGeometry (1.3s)
+✔ [6547/6610] Built Spectral.PVM.Integral (1.5s)
+✔ [6550/6617] Built Proof.OperatorResolvent (1.2s)
+⚠ [6552/6617] Built Challenge (1.4s)
+warning: lean/Challenge.lean:57:8: declaration uses `sorry`
+warning: lean/Challenge.lean:67:8: declaration uses `sorry`
+warning: lean/Challenge.lean:141:8: declaration uses `sorry`
+warning: lean/Challenge.lean:146:8: declaration uses `sorry`
+✔ [6555/6617] Built Spectral.Helpers (1.0s)
+✔ [6557/6617] Built Spectral.PVM.Unbounded (1.8s)
+✔ [6559/6617] Built Spectral.PVM.Convergence (1.3s)
+✔ [6561/6617] Built Proof.Main (3.7s)
+✔ [6563/6617] Built Spectral.Spectral.CayleyCalculus (1.4s)
+✔ [6565/6617] Built Spectral.PVM.Localization (1.3s)
+✔ [6567/6617] Built Spectral.PVM.Projections (1.2s)
+✔ [6569/6617] Built Spectral.Spectral.Existence (2.9s)
+✔ [6571/6617] Built Spectral.Spectral.FuncCalc (1.1s)
+✔ [6573/6617] Built Spectral.Stone.Theorem (1.3s)
+✔ [6575/6617] Built Spectral.PVM.PhaseApprox (1.2s)
+✔ [6577/6617] Built Spectral.Stone.Intrinsic (1.2s)
+✔ [6579/6617] Built Spectral.Spectral.Uniqueness (1.5s)
+✔ [6581/6617] Built Proof.OperatorBlindSpot (1.3s)
+✔ [6583/6617] Built Spectral.Spectral.Intrinsic (1.3s)
+✔ [6585/6617] Built Spectral.Stone.Calculus (1.4s)
+✔ [6587/6617] Built Spectral.Stone.Representation (1.2s)
+✔ [6589/6617] Built Proof.OperatorPerturbation (1.2s)
+✔ [6591/6617] Built Proof.OperatorSupport (1.3s)
+✔ [6593/6617] Built Spectral.PVM.Eigenvector (1.3s)
+✔ [6595/6617] Built Spectral.Stone.Relative (1.3s)
+✔ [6597/6617] Built Proof.OperatorInverse (1.3s)
+✔ [6599/6617] Built Spectral (1.0s)
+✔ [6602/6617] Built Proof.OperatorVelocity (1.3s)
+✔ [6604/6617] Built Proof.OperatorMain (1.4s)
+✔ [6606/6617] Built Proof.OperatorWindow (1.2s)
+✔ [6608/6617] Built Proof.OperatorBounded (1.2s)
+✔ [6610/6617] Built Proof.OperatorMatrix (1.3s)
+✔ [6612/6617] Built Proof (984ms)
+✔ [6615/6617] Built Solution (1.3s)
+Build completed successfully (6617 jobs).

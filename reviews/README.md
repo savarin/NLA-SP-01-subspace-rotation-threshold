@@ -30,13 +30,13 @@ Audited snapshots are preserved byte for byte in [revisions/](revisions/):
 3. AI disclosure (2026-12-15): "Claude Opus 5.5 and GPT 6.1 Sol formalize it in Lean", naming both agents.
 
 No mathematics or other proof text changed: after removing those scope statements, the disclosure edit,
-comments and Lean annotations, the source matches `3013a78`. Check: `notes/paper-audit-3.json` (items 1-2).
+comments and Lean annotations, the source matches `3013a78`. Check: [paper-audit-3.json](https://github.com/savarin/NLA-SP-01-subspace-rotation-threshold/blob/a793523/notes/paper-audit-3.json) (items 1-2).
 The current source has 789 lines; the rebuilt PDF has 12 pages. Current TeX SHA-256:
 `91dff8febffdb9f9443daafa5406a906a789103efe41512d062402258613b0ae`.
-All pages were rendered and visually checked; final LaTeX has no warnings. See `notes/verification-3.md`.
+All pages were rendered and visually checked; final LaTeX has no warnings.
 These record updates were not part of the earlier informal mathematical audits.
 
-[ref]: 2026-12-12-independent-ai-referee.md
+[ref]: 2026-12-12-ai-referee.md
 [math]: 2026-12-13-ai-mathematics-check.md
 [round1]: 2026-12-13-ai-reader-test-round-one.md
 [reader1]: 2026-12-13-ai-reader-test-1.md
