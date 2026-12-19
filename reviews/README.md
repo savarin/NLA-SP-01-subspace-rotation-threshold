@@ -1,18 +1,46 @@
 # Reviews
 
-Informal AI audits of the written proof in `paper/`; no human expert review is claimed.
-Each audit names its verdict, source revision/hash, reviewer, checks and exclusions.
+Audits of the written proof in `paper/`. Catalogs and registries ask who checked the argument;
+this folder is the answer.
+
+One file per audit, named `<yyyy-mm-dd>-ai-<kind>[-<n>].md` after what was checked, not the tool that
+ran it (`2026-12-13-ai-reader-test-1.md`). The kinds: `referee` (the written proof, line by line),
+`mathematics-check` (every derivation of the paper), `reader-test` (a fresh reader of the paper),
+`statement-review` (the Lean statement against the problem), `lean-review` (the Lean proof's structure)
+and `records-audit` (the public records). A human audit uses `human` in place of `ai`. Anything else an
+audit produced or read, such as parts, input lists or scripts, goes in a folder of the same name beside
+it, `2026-12-13-ai-reader-test-1/`. Each audit says, in this order:
+
+1. **Verdict**, in one line: correct, correct after fixes, or gap found.
+2. **What was read**: the file, its revision and its SHA-256. If that revision is not a commit of
+   this repository, keep a byte-for-byte copy in `revisions/`, so anyone can check the hash.
+3. **Who**: the reviewer as the subject, by model or name ("GPT 6.1 Sol read…"), and whether they
+   took any part in writing the text they checked.
+4. **What was checked**, step by step, and how: by hand, numerically, or in Lean.
+5. **What was not checked**, said plainly.
+
+After the audits, list what changed in the paper since the last one, so that no audit is credited
+with text it never read.
+
+An example verdict line:
+
+> Correct. Read `paper/paper.tex` at `1b4fde1` (SHA-256 `3f2a…`); every step re-derived by hand;
+> the remark in Section 3 not checked.
+
+## Audits in this folder
+
+Informal AI audits; no human expert review is claimed.
 
 The paper before block 3 (`3013a78`) had 774 lines and 12 pages, SHA-256
 `c294f12a7a560a75e05c810295365da2c9e903c1d974c0417db579ab8d3adbf3`.
 
-| Audit | Revision read | Scope | Verdict |
-| --- | --- | --- | --- |
-| [AI referee][ref] | first draft, 338 lines | argument before expanded Section 3 | correct; seven fixes applied |
-| [Mathematics check][math] | merged, 725 lines | every derivation, including operators | correct |
-| [Reader round one][round1] | merged revision | reader-supplied steps | six passages revised |
-| [Reader test 1][reader1] | round two, 778 lines | paper and ten revised passages | pass, zero marks |
-| [Reader test 2][reader2] | same round two | paper and eighteen changed passages | pass, zero marks |
+| Audit | Read | Verdict |
+|---|---|---|
+| [AI referee](2026-12-12-ai-referee.md) | first draft, 338 lines: the argument before the expanded Section 3 | correct; seven fixes applied |
+| [Mathematics check](2026-12-13-ai-mathematics-check.md) | merged, 725 lines: every derivation, including operators | correct |
+| [Reader round one](2026-12-13-ai-reader-test-round-one.md) | merged revision: reader-supplied steps | six passages revised |
+| [Reader test 1](2026-12-13-ai-reader-test-1.md) | round two, 778 lines: the paper and ten revised passages | pass, zero marks |
+| [Reader test 2](2026-12-13-ai-reader-test-2.md) | the same round two: the paper and eighteen changed passages | pass, zero marks |
 
 The mathematics checker and round-one reader were the agent that assembled the merged revision.
 The two round-two reader tests were independent. Those audits covered the revisions they identify.
@@ -35,9 +63,3 @@ The current source has 789 lines; the rebuilt PDF has 12 pages. Current TeX SHA-
 `91dff8febffdb9f9443daafa5406a906a789103efe41512d062402258613b0ae`.
 All pages were rendered and visually checked; final LaTeX has no warnings.
 These record updates were not part of the earlier informal mathematical audits.
-
-[ref]: 2026-12-12-ai-referee.md
-[math]: 2026-12-13-ai-mathematics-check.md
-[round1]: 2026-12-13-ai-reader-test-round-one.md
-[reader1]: 2026-12-13-ai-reader-test-1.md
-[reader2]: 2026-12-13-ai-reader-test-2.md

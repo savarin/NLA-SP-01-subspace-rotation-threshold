@@ -79,4 +79,4 @@ Fourier transform.
 
 Apache-2.0; see [LICENSE](LICENSE). `lean/Spectral.lean` and `lean/Spectral/` port the spectral and Stone library
 `savarin/lean-spectral-theory` (d19e279), Apache-2.0, with copyright and author notices retained; per-file hashes:
-[verification/spectral-port.md](verification/spectral-port.md).
+[support/spectral-port.md](support/spectral-port.md).

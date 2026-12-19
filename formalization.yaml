@@ -57,7 +57,7 @@ sources:
     note: >-
       Ported from Lean 4.33.0 to this repository's Lean 4.37.0-rc1 and Mathlib pin.
       Reusable foundation for the completed operator proof. The supplied library has no
-      SP-01 assumptions. Port record: verification/spectral-port.md.
+      SP-01 assumptions. Port record: support/spectral-port.md.
   - title: "On a subspace perturbation problem"
     authors:
       - "Vadim Kostrykin"

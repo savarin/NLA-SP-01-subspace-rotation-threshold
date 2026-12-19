@@ -19,7 +19,7 @@ so another project on the same pins can reuse it without renaming declarations.
 
 `Helpers.lean` supplies shared imports. `BoundaryCheck.lean` checks the upstream
 surface signatures. Port changes and check results are recorded in
-`../../verification/spectral-port.md`.
+`../../support/spectral-port.md`.
 
 The port adds `module`, public imports, and exposed public definitions. Helpers
 used by exposed definitions must themselves be public; proof-only helpers stay
@@ -32,4 +32,4 @@ Generic extensions on the same pins:
 - `PVM/Convergence.lean`, `PhaseApprox.lean`, `Localization.lean`: bounded convergence and spectral support.
 - `PVM/Projections.lean`, `Eigenvector.lean`: scalar-a.e. set congruence and eigenvector support.
 - `Stone/Calculus.lean`, `Relative.lean`, `Representation.lean`: orbit calculus and representation independence.
-- `AxiomCheck.lean`: capstone axiom report; downstream operator audit roots are in `../../verification/operator-roots.json`.
+- `AxiomCheck.lean`: capstone axiom report; downstream operator audit roots are in `../../support/operator-roots.json`.

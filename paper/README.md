@@ -45,6 +45,10 @@ Each lemma's name in the paper is a Lean file name: Lemma "Speed limit" is prove
 `lean/Proof/SpeedLimit.lean`, and `BLUEPRINT.md` lists every pair. A reader can check any
 paragraph against its Lean proof.
 
+Say once, near the start, where the formal statement lives (`lean/Challenge.lean` in the named
+repository) and what it covers. If the Lean proves less than the paper (matrices but not
+operators, say), name the part checked only on paper.
+
 ## Done when
 
 - [ ] page one has the theorem, the idea, a picture and a hand-worked example
@@ -52,3 +56,5 @@ paragraph against its Lean proof.
 - [ ] no "clearly" or "one checks" hides more than one line
 - [ ] a remark says what the proof does not give
 - [ ] every lemma names its Lean file, with `\lean{...}` as the last thing in its statement
+- [ ] a reader new to the paper has marked every step they had to reconstruct, and each mark is fixed
+- [ ] no author, address or email
