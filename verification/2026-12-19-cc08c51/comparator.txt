@@ -1,0 +1,33 @@
+slot.py: exit, exit 0, peak 3.5 GiB, cleanup complete
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [6003/6005] Replayed Challenge
+warning: lean/Challenge.lean:57:8: declaration uses `sorry`
+warning: lean/Challenge.lean:67:8: declaration uses `sorry`
+warning: lean/Challenge.lean:141:8: declaration uses `sorry`
+warning: lean/Challenge.lean:146:8: declaration uses `sorry`
+Build completed successfully (6005 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, NLA.SP01.half_gap_threshold, NLA.SP01.half_gap_threshold_sharp, NLA.SP01.operator_half_gap_threshold, NLA.SP01.operator_half_gap_threshold_sharp, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+⚠ [6204/6605] Replayed Proof.Sharpness
+warning: lean/Proof/Sharpness.lean:25:36: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+warning: lean/Proof/Sharpness.lean:72:4: `simp [Set.mem_range, Fin.exists_fin_two, f, eq_comm]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: lean/Proof/Sharpness.lean:72:4: Try this:
+  [apply] simp only [Set.mem_range, Fin.exists_fin_two, Fin.isValue, Set.union_singleton, Set.mem_insert_iff,
+    Set.mem_singleton_iff]
+info: lean/Proof/Sharpness.lean:73:4: `exact or_comm`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 72!
+Build completed successfully (6605 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, NLA.SP01.half_gap_threshold, NLA.SP01.half_gap_threshold_sharp, NLA.SP01.operator_half_gap_threshold, NLA.SP01.operator_half_gap_threshold_sharp, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
