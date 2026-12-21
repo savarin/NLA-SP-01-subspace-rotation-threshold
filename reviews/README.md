@@ -27,7 +27,7 @@ with text it never read.
 
 An example verdict line:
 
-> Correct. Read `paper/paper.tex` at `1b4fde1` (SHA-256 `3f2a…`); every step re-derived by hand;
+> Correct. Read `paper/preprint.tex` at `1b4fde1` (SHA-256 `3f2a…`); every step re-derived by hand;
 > the remark in Section 3 not checked.
 
 ## Audits in this folder
@@ -61,11 +61,15 @@ Audited snapshots are preserved byte for byte in [revisions/](revisions/):
 3. AI disclosure (2026-12-15): "Claude Opus 5.5 and GPT 6.1 Sol formalize it in Lean", naming both agents.
 
 No mathematics or other proof text changed: after removing those scope statements, the disclosure edit,
-comments and Lean annotations, the source matches `3013a78`. Check: [paper-audit-3.json](https://github.com/savarin/NLA-SP-01-subspace-rotation-threshold/blob/a793523/notes/paper-audit-3.json) (items 1-2).
-The current source has 789 lines; the rebuilt PDF has 12 pages. Current TeX SHA-256:
-`91dff8febffdb9f9443daafa5406a906a789103efe41512d062402258613b0ae`.
+the preprint line, comments and Lean annotations, the source matches `3013a78`. Check: [paper-audit-3.json](https://github.com/savarin/NLA-SP-01-subspace-rotation-threshold/blob/a793523/notes/paper-audit-3.json) (items 1-2).
+The current source has 790 lines; the rebuilt PDF has 12 pages. Current TeX SHA-256:
+`b0a429f554723860e9aa63850e9ff03ff5325e08ec0a69a5ff5863352d2cd47e`.
 All pages were rendered and visually checked; final LaTeX has no warnings.
 These record updates were not part of the earlier informal mathematical audits.
+
+On 20 December 2026 the files `paper/paper.tex` and `paper/paper.pdf` became `paper/preprint.tex` and
+`paper/preprint.pdf`, and page one's foot gained one line: "Preprint, 15 December 2026. Not peer reviewed." Audits
+name the paper by its old file name.
 
 ## Cited files kept elsewhere
 
