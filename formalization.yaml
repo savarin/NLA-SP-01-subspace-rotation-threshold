@@ -9,8 +9,8 @@ project:
     < d/2. Then the spectral subspace of each part turns by less than a right angle: the spectral projection P
     of A for the part and the spectral projection Q of A + V for the points within d/2 of it satisfy ‖P − Q‖ <
     1. The constant 1/2 is sharp: for A = diag(0, d) and V = diag(d/2, −d/2), both eigenvalues meet at the
-    midpoint d/2 and ‖P − Q‖ = 1. This answers a question of Kostrykin, Makarov and Motovilov; the best earlier
-    constant was 0.4548.
+    midpoint d/2 and ‖P − Q‖ = 1. This answers a question of Kostrykin, Makarov and Motovilov; Seelmann's earlier
+    general bound was 0.4548.
   authors:
     - "Ezzeri Esa"
   responsible_maintainers:
@@ -79,7 +79,19 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      The best constant previously in print.
+      Seelmann's earlier general bound, 0.4548, cited in the paper's Context paragraph.
+
+related_formalizations:
+  - id: "https://github.com/savarin/lean-spectral-theory/tree/d19e279f0ab244657f02ce678e8d67fa69e2f407"
+    relationship: "builds-on"
+    note: >-
+      The spectral theorem and Stone theorem for unbounded self-adjoint operators. lean/Spectral.lean and
+      lean/Spectral/ port it from Lean 4.33.0 to Lean 4.37.0-rc1 and Mathlib 31ce06ea with compatibility changes
+      only, keep both theorems' statements, retain the Apache-2.0 license and notices, and add generic PVM and
+      Stone facts proved on the same pins. In the operator proof the spectral theorem supplies the
+      projection-valued measures of A and A + V, Stone's theorem the unitary groups behind the Duhamel formula on
+      every vector, and the added facts the spectral-support, finite-phase, window and sharpness steps. Port
+      record: support/spectral-port.md.
 
 status:
   scope: >-

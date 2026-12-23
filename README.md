@@ -5,8 +5,8 @@ nonempty closed parts at distance at least d > 0, and let V be a bounded self-ad
 Then the spectral subspace of each part turns by less than a right angle: the spectral projection P of A for the
 part and the spectral projection Q of A + V for the points within d/2 of it satisfy ‖P − Q‖ < 1. The constant 1/2
 is sharp: for A = diag(0, d) and V = diag(d/2, −d/2), both eigenvalues meet at the midpoint d/2 and ‖P − Q‖ = 1.
-This answers problem SP-01 of OpenProblemsInNLA, a question of Kostrykin, Makarov and Motovilov; the best earlier
-proved constant was 0.4548.
+This answers problem SP-01 of OpenProblemsInNLA, a question of Kostrykin, Makarov and Motovilov; Seelmann's earlier
+general bound was 0.4548.
 
 ## Status
 
