@@ -1,6 +1,6 @@
 # Spectral-theory port
 
-Source: supplied local `lean-spectral-theory`, commit
+Source: `savarin/lean-spectral-theory`, commit
 `d19e279f0ab244657f02ce678e8d67fa69e2f407`, Apache-2.0.
 The original checkout was not edited. The license is retained byte for byte in
 `lean/Spectral/LICENSE`; copyright notices remain, and ported files carry a dated change notice.

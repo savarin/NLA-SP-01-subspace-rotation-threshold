@@ -3,7 +3,6 @@
 Port of `savarin/lean-spectral-theory`, immutable upstream revision
 `d19e279f0ab244657f02ce678e8d67fa69e2f407`, from Lean 4.33.0 to this project's
 Lean `v4.37.0-rc1` and Mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
-The supplied upstream checkout is `../../../sources/lean-spectral-theory/`.
 
 Copyright and authorship notices are preserved. The Apache-2.0 license is
 retained in [LICENSE](LICENSE). Every source carries a dated port notice.
