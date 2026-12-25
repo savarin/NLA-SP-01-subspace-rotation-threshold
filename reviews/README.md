@@ -36,7 +36,7 @@ Audited snapshots are preserved byte for byte in [revisions/](revisions/):
 
 No mathematics or other proof text changed: after removing those scope statements, the disclosure edit,
 the preprint line, comments and Lean annotations, the source matches `3013a78`. Check: [paper-audit-3.json](https://github.com/savarin/NLA-SP-01-subspace-rotation-threshold/blob/a793523/notes/paper-audit-3.json) (items 1-2).
-The current source has 790 lines; the rebuilt PDF has 12 pages. Current TeX SHA-256:
+Until 24 December 2026 the source had 790 lines, the rebuilt PDF 12 pages, and TeX SHA-256
 `b0a429f554723860e9aa63850e9ff03ff5325e08ec0a69a5ff5863352d2cd47e`.
 All pages were rendered and visually checked; final LaTeX has no warnings.
 These record updates were not part of the earlier informal mathematical audits.
@@ -44,6 +44,9 @@ These record updates were not part of the earlier informal mathematical audits.
 On 20 December 2026 the files `paper/paper.tex` and `paper/paper.pdf` became `paper/preprint.tex` and
 `paper/preprint.pdf`, and page one's foot gained one line: "Preprint, 15 December 2026. Not peer reviewed." Audits
 name the paper by its old file name.
+
+On 24 December 2026 the Context gained one sentence citing Seelmann's 2021 paper and the catalog's rank-two case,
+and page one's date became 24 December 2026; the mathematics is unchanged.
 
 ## Cited files kept elsewhere
 

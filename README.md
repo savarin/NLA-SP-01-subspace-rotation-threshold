@@ -12,7 +12,7 @@ general bound was 0.4548.
 
 | Part | State |
 |---|---|
-| Paper | final, 12 pages (`paper/preprint.tex`, SHA-256 `b0a429f5…`). No human review. AI checks only; the last read `6a873d67…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
+| Paper | final, 12 pages (`paper/preprint.tex`, SHA-256 `653cebce…`). No human review. AI checks only; the last read `6a873d67…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
 | Lean statement, `lean/Challenge.lean` | four theorems; imports only Mathlib; the boundary check passes |
 | Lean proof | proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
 

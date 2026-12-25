@@ -80,6 +80,16 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Seelmann's earlier general bound, 0.4548, cited in the paper's Context paragraph.
+  - title: "Unifying the treatment of indefinite and semidefinite perturbations in the subspace perturbation problem"
+    authors:
+      - "Albrecht Seelmann"
+    type: "article"
+    id: "doi:10.7153/oam-2021-15-74"
+    location: "Theorems 1.1 and 1.2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Unifies the bound with the results for semidefinite perturbations; cited in the paper's Context; not used.
 
 related_formalizations:
   - id: "https://github.com/savarin/lean-spectral-theory/tree/d19e279f0ab244657f02ce678e8d67fa69e2f407"

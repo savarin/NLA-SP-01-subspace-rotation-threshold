@@ -2,7 +2,7 @@
 
 *The half-gap theorem for spectral subspaces*
 
-A preprint dated 15 December 2026, not peer reviewed: [preprint.pdf](preprint.pdf), 12 pages.
+A preprint dated 24 December 2026, not peer reviewed: [preprint.pdf](preprint.pdf), 12 pages.
 [BLUEPRINT.md](../BLUEPRINT.md) maps each step to its Lean file.
 
 ## Highlights
@@ -29,7 +29,7 @@ A preprint dated 15 December 2026, not peer reviewed: [preprint.pdf](preprint.pd
 | File | What it is |
 |---|---|
 | [preprint.pdf](preprint.pdf) | the paper, 12 pages |
-| [preprint.tex](preprint.tex) | its source, SHA-256 `b0a429f5…` |
+| [preprint.tex](preprint.tex) | its source, SHA-256 `653cebce…` |
 | [refs.bib](refs.bib) | the references |
 | [style.sty](style.sty) | the style shared by papers made from the template |
 | [figures/](figures/README.md) | the figures' sources, each described there |
